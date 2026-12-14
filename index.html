@@ -5,127 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nothing Club ♡</title>
-<style>
-</style>
-</head>
-<body>
-
-<header>
-  <h2>nothing club. ♡</h2>
-  <div>🪙 <span id="coins">100</span></div>
-</header>
-
-<nav>
-  <button onclick="show('home')">♡ HOME</button>
-  <button onclick="show('avatar')">🎀 AVATAR</button>
-  <button onclick="show('shop')">🛍️ SHOP</button>
-  <button onclick="show('arcade')">🎮 ARCADE</button>
-  <button onclick="show('profile')">👤 PROFILE</button>
-  <button onclick="show('guestbook')">💌 GUESTBOOK</button>
-</nav>
-
-<main>
-
-<section id="home" class="active">
-  <div class="hero">
-    <p>✧ WELCOME TO YOUR DREAMY INTERNET ✧</p>
-    <div class="big">💿</div>
-    <h1>Welcome to<br>Nothing Club!</h1>
-    <p>Your own little universe of fashion, games and magic.</p>
-    <button onclick="show('avatar')">CREATE YOUR AVATAR ♡</button>
-  </div>
-
-  <div class="card">
-    <h2>Today's reminder ✨</h2>
-    <p id="quote">You deserve a little sparkle today!</p>
-    <button onclick="newQuote()">Another reminder</button>
-  </div>
-
-  <div class="card">
-    <h2>♡ Explore the club</h2>
-    <button onclick="show('avatar')">🎀 Fashion studio</button>
-    <button onclick="show('shop')">🛍️ Boutique</button>
-    <button onclick="show('arcade')">🎮 Arcade</button>
-  </div>
-</section>
-
-<section id="avatar">
-  <h1>Avatar Studio 🎀</h1>
-  <div class="card">
-    <input id="charname" placeholder="Character name" value="My Dream Girl">
-    <div class="preview">
-      <div id="character">🎀<br>🖤<br>🥺<br>👗<br>👢</div>
-      <h2 id="avatarname">My Dream Girl</h2>
-    </div>
-    <h3>Hair</h3><div id="hair" class="options"></div>
-    <h3>Face</h3><div id="face" class="options"></div>
-    <h3>Outfits</h3><div id="clothes" class="options"></div>
-    <h3>Accessories</h3><div id="accessories" class="options"></div>
-    <h3>Shoes</h3><div id="shoes" class="options"></div>
-    <button onclick="saveLook()">SAVE MY LOOK ♡</button>
-    <button onclick="randomLook()">RANDOM LOOK 🎲</button>
-    <div id="wardrobe"></div>
-  </div>
-</section>
-
-<section id="shop">
-  <h1>Dreamy Boutique 🛍️</h1>
-  <div class="card">
-    <h2>My coins: <span id="shopcoins">100</span></h2>
-    <button onclick="dailyGift()">🎁 DAILY GIFT +25</button>
-  </div>
-  <div id="products" class="shopgrid"></div>
-</section>
-
-<section id="arcade">
-  <h1>Pixel Arcade 🎮</h1>
-  <div class="card">
-    <h2>🔮 Guess the number</h2>
-    <p>I'm thinking of a number between 1 and 10.</p>
-    <input id="guess" type="number" placeholder="Your guess">
-    <button onclick="guessNumber()">GUESS!</button>
-    <p id="guessresult"></p>
-  </div>
-  <div class="card">
-    <h2>⭐ Star tapper</h2>
-    <h1 id="taps">0</h1>
-    <button onclick="tapStar()">TAP THE STAR ⭐</button>
-  </div>
-  <div class="card">
-    <h2>🎲 Random mission</h2>
-    <p id="challenge">Ready for a challenge?</p>
-    <button onclick="challenge()">SURPRISE ME</button>
-  </div>
-</section>
-
-<section id="profile">
-  <h1>My Profile 💗</h1>
-  <div class="card">
-    <input id="username" placeholder="Your username">
-    <textarea id="bio" placeholder="Tell us about yourself"></textarea>
-    <button onclick="saveProfile()">SAVE PROFILE ♡</button>
-    <p id="profilemessage"></p>
-  </div>
-</section>
-
-<section id="guestbook">
-  <h1>Guestbook 💌</h1>
-  <div class="card">
-    <input id="guestname" placeholder="Your name">
-    <textarea id="guestmessage" placeholder="Write something nice"></textarea>
-    <button onclick="signGuestbook()">SIGN GUESTBOOK ♡</button>
-  </div>
-  <div id="messages"></div>
-</section>
-
-</main>
-
-<footer>✧ NOTHING CLUB ♡ ✧<br>YOUR DREAMY CORNER OF THE INTERNET</footer>
-
-<script>
-</script>
-</body>
-</html>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
@@ -144,27 +23,25 @@ body{
 }
 
 header{
- position:sticky;
- top:0;
- z-index:10;
+ position:sticky;top:0;z-index:10;
  background:#ffffffdf;
  backdrop-filter:blur(15px);
  border-bottom:2px solid white;
- padding:14px 5%;
+ padding:12px 5%;
  display:flex;
  justify-content:space-between;
  align-items:center;
 }
 
 header h2{
- font-size:26px;
+ font-size:25px;
  font-weight:900;
  background:linear-gradient(90deg,#fa75bc,#9c83e8,#66cbe8);
  color:transparent;
  background-clip:text;
 }
 
-header div{
+.wallet{
  background:#fff0fa;
  border:1px solid white;
  border-radius:30px;
@@ -176,8 +53,8 @@ nav{
  display:flex;
  justify-content:center;
  flex-wrap:wrap;
- gap:9px;
- padding:15px;
+ gap:8px;
+ padding:13px;
  background:#ffffffa6;
  border-bottom:1px solid white;
 }
@@ -185,32 +62,22 @@ nav{
 button{
  border:1px solid white;
  border-radius:16px;
- padding:11px 17px;
+ padding:11px 15px;
  color:#604c70;
  font-weight:900;
  cursor:pointer;
  background:linear-gradient(135deg,#ffe1f3,#e6d9ff,#d9f5ff);
- box-shadow:0 4px 0 #d7c2e4,0 7px 16px #d6b8e955;
+ box-shadow:0 4px 0 #d7c2e4;
  transition:.2s;
  margin:3px;
 }
 
-button:hover{
- transform:translateY(-3px);
- filter:saturate(1.2);
-}
+button:hover{transform:translateY(-2px)}
+button:active{transform:translateY(2px)}
 
-main{
- max-width:1050px;
- margin:auto;
- padding:25px 17px;
-}
+main{max-width:1050px;margin:auto;padding:25px 17px}
 
-section{
- display:none;
- animation:appear .35s ease;
-}
-
+section{display:none;animation:appear .3s ease}
 section.active{display:block}
 
 @keyframes appear{
@@ -225,7 +92,6 @@ h1{
 }
 
 h2{letter-spacing:-.5px}
-
 p{line-height:1.6}
 
 .hero{
@@ -243,10 +109,7 @@ p{line-height:1.6}
  background-clip:text;
 }
 
-.big{
- font-size:75px;
- margin:15px;
-}
+.big{font-size:75px;margin:15px}
 
 .card{
  background:#ffffffd9;
@@ -265,10 +128,7 @@ p{line-height:1.6}
  padding:25px;
 }
 
-#character{
- font-size:55px;
- line-height:1.5;
-}
+#character{font-size:55px;line-height:1.5}
 
 input,textarea{
  width:100%;
@@ -291,12 +151,9 @@ textarea{min-height:90px}
  margin:12px 0;
 }
 
-.options button{
- font-size:24px;
- padding:10px;
-}
+.options button{font-size:24px;padding:10px}
 
-.shopgrid{
+.shopgrid,.wardrobegrid{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
  gap:13px;
@@ -312,8 +169,17 @@ textarea{min-height:90px}
 }
 
 .item .emoji{font-size:42px;margin:10px}
-
 .item button{width:100%}
+
+.tag{
+ display:inline-block;
+ background:#f8e8f6;
+ border:1px solid white;
+ border-radius:20px;
+ padding:5px 10px;
+ font-size:11px;
+ font-weight:900;
+}
 
 footer{
  text-align:center;
@@ -329,21 +195,179 @@ footer{
  .card{padding:16px}
 }
 </style>
-const get=(key,fallback)=>{
- try{return JSON.parse(localStorage.getItem(key))??fallback}
- catch{return fallback}
-};
+</head>
 
-let coins=Number(localStorage.coins||100);
+<body>
+
+<header>
+ <h2>nothing club. ♡</h2>
+ <div class="wallet">🪙 <span id="coins">100</span></div>
+</header>
+
+<nav>
+ <button onclick="show('home')">♡ HOME</button>
+ <button onclick="show('avatar')">🎀 AVATAR</button>
+ <button onclick="show('shop')">🛍️ SHOP</button>
+ <button onclick="show('arcade')">🎮 ARCADE</button>
+ <button onclick="show('profile')">👤 PROFILE</button>
+ <button onclick="show('guestbook')">💌 GUESTBOOK</button>
+</nav>
+
+<main>
+
+<section id="home" class="active">
+ <div class="hero">
+  <p>✧ WELCOME TO YOUR DREAMY INTERNET ✧</p>
+  <div class="big">💿</div>
+  <h1>Welcome to<br>Nothing Club!</h1>
+  <p>Your own little universe of fashion, games and magic.</p>
+  <button onclick="show('avatar')">CREATE YOUR AVATAR ♡</button>
+ </div>
+
+ <div class="card">
+  <h2>Today's reminder ✨</h2>
+  <p id="quote">You deserve a little sparkle today!</p>
+  <button onclick="newQuote()">Another reminder</button>
+ </div>
+
+ <div class="card">
+  <h2>♡ Explore the club</h2>
+  <button onclick="show('avatar')">🎀 Fashion studio</button>
+  <button onclick="show('shop')">🛍️ Boutique</button>
+  <button onclick="show('arcade')">🎮 Arcade</button>
+ </div>
+</section>
+
+<section id="avatar">
+ <h1>Avatar Studio 🎀</h1>
+ <p>Create your own dreamy character!</p>
+
+ <div class="card">
+  <input id="charname" placeholder="Character name" value="My Dream Girl">
+
+  <div class="preview">
+   <div id="character">🎀<br>🖤<br>🥺<br>👗<br>👢</div>
+   <h2 id="avatarname">My Dream Girl</h2>
+   <span class="tag">FASHION ICON</span>
+  </div>
+
+  <h3>Hair</h3><div id="hair" class="options"></div>
+  <h3>Face</h3><div id="face" class="options"></div>
+  <h3>Outfits</h3><div id="clothes" class="options"></div>
+  <h3>Accessories</h3><div id="accessories" class="options"></div>
+  <h3>Shoes</h3><div id="shoes" class="options"></div>
+
+  <button onclick="saveLook()">SAVE MY LOOK ♡</button>
+  <button onclick="randomLook()">RANDOM LOOK 🎲</button>
+
+  <h2>My wardrobe</h2>
+  <div id="wardrobe" class="wardrobegrid"></div>
+ </div>
+</section>
+
+<section id="shop">
+ <h1>Dreamy Boutique 🛍️</h1>
+
+ <div class="card">
+  <h2>My coins: 🪙 <span id="shopcoins">100</span></h2>
+  <button onclick="dailyGift()">🎁 DAILY GIFT +25</button>
+ </div>
+
+ <div id="products" class="shopgrid"></div>
+</section>
+
+<section id="arcade">
+ <h1>Pixel Arcade 🎮</h1>
+
+ <div class="card">
+  <h2>🔮 Guess the number</h2>
+  <p>I'm thinking of a number between 1 and 10.</p>
+  <input id="guess" type="number" min="1" max="10" placeholder="Your guess">
+  <button onclick="guessNumber()">GUESS!</button>
+  <p id="guessresult"></p>
+ </div>
+
+ <div class="card">
+  <h2>⭐ Star tapper</h2>
+  <h1 id="taps">0</h1>
+  <button onclick="tapStar()">TAP THE STAR ⭐</button>
+ </div>
+
+ <div class="card">
+  <h2>🎲 Random mission</h2>
+  <p id="challenge">Ready for a challenge?</p>
+  <button onclick="challenge()">SURPRISE ME</button>
+ </div>
+</section>
+
+<section id="profile">
+ <h1>My Profile 💗</h1>
+
+ <div class="card">
+  <div class="preview">
+   <div class="big">🌷</div>
+   <h2 id="profilename">Internet Angel</h2>
+   <span class="tag">CLUB MEMBER</span>
+  </div>
+
+  <input id="username" placeholder="Your username">
+  <textarea id="bio" placeholder="Tell us about yourself"></textarea>
+  <button onclick="saveProfile()">SAVE PROFILE ♡</button>
+  <p id="profilemessage"></p>
+ </div>
+</section>
+
+<section id="guestbook">
+ <h1>Guestbook 💌</h1>
+
+ <div class="card">
+  <input id="guestname" placeholder="Your name">
+  <textarea id="guestmessage" placeholder="Write something nice"></textarea>
+  <button onclick="signGuestbook()">SIGN GUESTBOOK ♡</button>
+ </div>
+
+ <div id="messages"></div>
+</section>
+
+</main>
+
+<footer>
+ ✧ NOTHING CLUB ♡ ✧<br>
+ YOUR DREAMY CORNER OF THE INTERNET<br>
+ MADE WITH LOVE · 2026
+</footer>
+
+<script>
+"use strict";
+
+/* STORAGE */
+
+function get(key,fallback){
+ try{
+  const value=localStorage.getItem(key);
+  return value===null?fallback:JSON.parse(value);
+ }catch(error){
+  return fallback;
+ }
+}
+
+let coins=Number(localStorage.getItem("coins"))||100;
+
 let look=get("look",{
- hair:"🖤",face:"🥺",clothes:"👗",
- accessories:"🎀",shoes:"👢"
+ hair:"🖤",
+ face:"🥺",
+ clothes:"👗",
+ accessories:"🎀",
+ shoes:"👢"
 });
+
 let saved=get("looks",[]);
+let owned=get("owned",["Cute Bow"]);
+let giftTaken=localStorage.getItem("giftTaken")==="yes";
 let taps=0;
 let secretNumber=Math.floor(Math.random()*10)+1;
-let giftTaken=localStorage.giftTaken==="yes";
-let owned=get("owned",["Cute Bow"]);
+
+/* AVATAR OPTIONS */
 
 const choices={
  hair:["🖤","🤎","💛","🩷","💜","🩵","🤍","❤️"],
@@ -353,74 +377,7 @@ const choices={
  shoes:["👢","👟","👠","🥿","👡","👞"]
 };
 
-function show(id){
- document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- if(id==="shop")renderShop();
- if(id==="guestbook")renderMessages();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function updateCoins(){
- document.getElementById("coins").textContent=coins;
- document.getElementById("shopcoins").textContent=coins;
- localStorage.coins=coins;
-}
-
-function renderAvatar(){
- document.getElementById("character").innerHTML=
- [look.accessories,look.hair,look.face,look.clothes,look.shoes].join("<br>");
-}
-
-function choose(category,item){
- look[category]=item;
- localStorage.look=JSON.stringify(look);
- renderAvatar();
-}
-
-function renderChoices(){
- Object.keys(choices).forEach(category=>{
-  document.getElementById(category).innerHTML=
-  choices[category].map(item=>
-   `<button onclick="choose('${category}','${item}')">${item}</button>`
-  ).join("");
- });
-}
-
-function saveLook(){
- let name=document.getElementById("charname").value||"My character";
- saved.push({...look,name});
- localStorage.looks=JSON.stringify(saved);
- renderWardrobe();
- alert("Your look has been saved! ♡");
-}
-
-function renderWardrobe(){
- document.getElementById("wardrobe").innerHTML=
- saved.map((s,i)=>
- `<div class="item">
- ${s.accessories} ${s.hair} ${s.face} ${s.clothes} ${s.shoes}
- <p>${escapeHTML(s.name)}</p>
- <button onclick="wearLook(${i})">WEAR THIS</button>
- </div>`
- ).join("")||"No looks saved yet!";
-}
-
-function wearLook(i){
- look={...saved[i]};
- delete look.name;
- document.getElementById("charname").value=saved[i].name;
- localStorage.look=JSON.stringify(look);
- renderAvatar();
-}
-
-function randomLook(){
- Object.keys(choices).forEach(k=>{
-  look[k]=choices[k][Math.floor(Math.random()*choices[k].length)];
- });
- localStorage.look=JSON.stringify(look);
- renderAvatar();
-}
+/* SHOP ITEMS */
 
 const products=[
  ["Pink Princess","👑",30],
@@ -437,79 +394,191 @@ const products=[
  ["Moon Necklace","🌙",35]
 ];
 
+/* NAVIGATION */
 
-function renderShop(){
-  document.getElementById("products").innerHTML =
-    products.map((p,i) => `
-      <div class="item">
-        <div class="emoji">${p[1]}</div>
-        <b>${p[0]}</b>
-        <p>🪙 ${p[2]}</p>
-        <button onclick="buy(${i})">
-          ${owned.includes(p[0]) ? "OWNED ✓" : "BUY ITEM"}
-        </button>
-      </div>
-    `).join("");
+function show(id){
+ const page=document.getElementById(id);
+ if(!page)return;
+
+ document.querySelectorAll("main section").forEach(section=>{
+  section.classList.remove("active");
+ });
+
+ page.classList.add("active");
+
+ if(id==="shop")renderShop();
+ if(id==="guestbook")renderMessages();
+ if(id==="avatar"){
+  renderAvatar();
+  renderWardrobe();
+ }
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* COINS */
+
+function updateCoins(){
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("shopcoins").textContent=coins;
+ localStorage.setItem("coins",coins);
+}
+
+/* AVATAR */
+
+function renderAvatar(){
+ document.getElementById("character").innerHTML=
+ [look.accessories,look.hair,look.face,look.clothes,look.shoes].join("<br>");
+
+ document.getElementById("avatarname").textContent=
+ document.getElementById("charname").value||"My Dream Girl";
+}
+
+function choose(category,item){
+ look[category]=item;
+ localStorage.setItem("look",JSON.stringify(look));
+ renderAvatar();
+}
+
+function renderChoices(){
+ Object.keys(choices).forEach(category=>{
+  const container=document.getElementById(category);
+
+  container.innerHTML=choices[category].map(item=>
+   `<button type="button" onclick="choose('${category}','${item}')">${item}</button>`
+  ).join("");
+ });
+}
+
+function saveLook(){
+ const name=document.getElementById("charname").value.trim()||"My character";
+
+ saved.push({...look,name:name});
+ localStorage.setItem("looks",JSON.stringify(saved));
+
+ renderWardrobe();
+ alert("Your look has been saved! ♡");
+}
+
+function renderWardrobe(){
+ document.getElementById("wardrobe").innerHTML=
+ saved.map((s,i)=>`
+  <div class="item">
+   <div class="emoji">${s.accessories} ${s.hair} ${s.face}</div>
+   <p>${escapeHTML(s.name)}</p>
+   <button onclick="wearLook(${i})">WEAR THIS</button>
+  </div>
+ `).join("")||"<p>No saved looks yet! Create one first. ♡</p>";
+}
+
+function wearLook(i){
+ const chosen=saved[i];
+ if(!chosen)return;
+
+ look={
+  hair:chosen.hair,
+  face:chosen.face,
+  clothes:chosen.clothes,
+  accessories:chosen.accessories,
+  shoes:chosen.shoes
+ };
+
+ document.getElementById("charname").value=chosen.name;
+ localStorage.setItem("look",JSON.stringify(look));
+ renderAvatar();
+}
+
+function randomLook(){
+ Object.keys(choices).forEach(category=>{
+  const options=choices[category];
+  look[category]=options[Math.floor(Math.random()*options.length)];
+ });
+
+ localStorage.setItem("look",JSON.stringify(look));
+ renderAvatar();
+}
+
+/* SHOP */
+
+function renderShop(){
  document.getElementById("products").innerHTML=
- products.map((p,i)=>
- `<div class="item">
- <div class="emoji">${p[1]}</div>
- <b>${p[0]}</b>
- <p>🪙 ${p[2]}</p>
- <button onclick="buy(${i})">
- ${owned.includes(p[0])?"OWNED ✓":"BUY ITEM"}
- </button>
- </div>`
- ).join("");
+ products.map((p,i)=>`
+  <div class="item">
+   <div class="emoji">${p[1]}</div>
+   <b>${p[0]}</b>
+   <p>🪙 ${p[2]}</p>
+   <button onclick="buy(${i})">
+    ${owned.includes(p[0])?"OWNED ✓":"BUY ITEM"}
+   </button>
+  </div>
+ `).join("");
 }
 
 function buy(i){
- let p=products[i];
- if(owned.includes(p[0])){
-  alert("You already own this!");return;
+ const product=products[i];
+ if(!product)return;
+
+ if(owned.includes(product[0])){
+  alert("You already own this! ♡");
+  return;
  }
- if(coins<p[2]){
-  alert("Not enough coins! Play some games!");return;
+
+ if(coins<product[2]){
+  alert("Not enough coins! Play some games first.");
+  return;
  }
- coins-=p[2];
- owned.push(p[0]);
- localStorage.owned=JSON.stringify(owned);
+
+ coins-=product[2];
+ owned.push(product[0]);
+
+ localStorage.setItem("owned",JSON.stringify(owned));
+
  updateCoins();
  renderShop();
- alert("You got "+p[0]+"! ✨");
+
+ alert("You bought "+product[0]+"! ✨");
 }
 
 function dailyGift(){
  if(giftTaken){
-  alert("Your daily gift is already collected! ♡");return;
+  alert("Your daily gift has already been collected! ♡");
+  return;
  }
+
  coins+=25;
  giftTaken=true;
- localStorage.giftTaken="yes";
+
+ localStorage.setItem("giftTaken","yes");
+
  updateCoins();
- alert("25 coins collected! 🎁");
+ alert("You received 25 coins! 🎁");
 }
 
+/* ARCADE */
+
 function guessNumber(){
- let n=Number(document.getElementById("guess").value);
- let r=document.getElementById("guessresult");
+ const n=Number(document.getElementById("guess").value);
+ const result=document.getElementById("guessresult");
+
+ if(!Number.isInteger(n)||n<1||n>10){
+  result.textContent="Choose a whole number from 1 to 10!";
+  return;
+ }
+
  if(n===secretNumber){
-  r.textContent="YOU GOT IT! +10 coins 🎉";
+  result.textContent="YOU GOT IT! +10 coins! 🎉";
   coins+=10;
   updateCoins();
   secretNumber=Math.floor(Math.random()*10)+1;
- }else if(n<1||n>10){
-  r.textContent="Pick a number from 1 to 10!";
  }else{
-  r.textContent=n<secretNumber?"Too low! Try again.":"Too high! Try again.";
+  result.textContent=n<secretNumber?"Too low! Try again.":"Too high! Try again.";
  }
 }
 
 function tapStar(){
  taps++;
  document.getElementById("taps").textContent=taps;
+
  if(taps%10===0){
   coins+=5;
   updateCoins();
@@ -518,91 +587,128 @@ function tapStar(){
 }
 
 function challenge(){
- const list=[
- "Dance for 10 seconds!",
- "Drink some water!",
- "Find something pink!",
- "Send someone a compliment!",
- "Stretch your arms!",
- "Draw a tiny star!",
- "Listen to your favorite song!",
- "Look out the window and daydream!"
+ const missions=[
+  "Dance for 10 seconds!",
+  "Drink some water!",
+  "Find something pink!",
+  "Send someone a compliment!",
+  "Stretch your arms!",
+  "Draw a tiny star!",
+  "Listen to your favorite song!",
+  "Look out the window and daydream!"
  ];
+
  document.getElementById("challenge").textContent=
- list[Math.floor(Math.random()*list.length)];
+ missions[Math.floor(Math.random()*missions.length)];
 }
+
+/* HOME */
 
 function newQuote(){
- const q=[
- "You deserve a little sparkle today. ✨",
- "Your future is full of surprises.",
- "You're someone's favorite person.",
- "It's okay to take things slowly.",
- "Your existence is a little bit magical.",
- "Don't forget to be kind to yourself."
+ const quotes=[
+  "You deserve a little sparkle today. ✨",
+  "Your future is full of surprises.",
+  "You're someone's favorite person.",
+  "It's okay to take things slowly.",
+  "Your existence is a little bit magical.",
+  "Don't forget to be kind to yourself.",
+  "You are the main character of your story. 💗"
  ];
+
  document.getElementById("quote").textContent=
- q[Math.floor(Math.random()*q.length)];
+ quotes[Math.floor(Math.random()*quotes.length)];
 }
 
+/* PROFILE */
+
 function saveProfile(){
- let username=document.getElementById("username").value;
- localStorage.username=username;
- localStorage.bio=document.getElementById("bio").value;
- document.getElementById("profilemessage").textContent="Profile saved! ♡";
+ const username=document.getElementById("username").value.trim();
+ const bio=document.getElementById("bio").value;
+
+ localStorage.setItem("username",username);
+ localStorage.setItem("bio",bio);
+
+ document.getElementById("profilename").textContent=
+ username||"Internet Angel";
+
+ document.getElementById("profilemessage").textContent=
+ "Your profile has been saved! ♡";
+}
+
+/* GUESTBOOK */
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
 }
 
 function signGuestbook(){
- let name=document.getElementById("guestname").value||"Anonymous";
- let msg=document.getElementById("guestmessage").value.trim();
- if(!msg){alert("Write a message first!");return}
- let entries=get("entries",[]);
- entries.unshift({name,msg});
- localStorage.entries=JSON.stringify(entries);
+ const name=document.getElementById("guestname").value.trim()||"Anonymous";
+ const message=document.getElementById("guestmessage").value.trim();
+
+ if(!message){
+  alert("Write a message first! 💌");
+  return;
+ }
+
+ const entries=get("entries",[]);
+ entries.unshift({name:name,msg:message});
+
+ localStorage.setItem("entries",JSON.stringify(entries));
+
  document.getElementById("guestmessage").value="";
  renderMessages();
-}
 
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+ alert("Your message has been added! ♡");
 }
 
 function renderMessages(){
- let entries=get("entries",[]);
+ const entries=get("entries",[]);
+
  document.getElementById("messages").innerHTML=
- entries.map(e=>
- `<div class="card">
- <b>${escapeHTML(e.name)}</b>
- <p>${escapeHTML(e.msg)}</p>
- </div>`
- ).join("")||"<p>No messages yet. Be the first! ♡</p>";
+ entries.map(entry=>`
+  <div class="card">
+   <b>${escapeHTML(entry.name)}</b>
+   <p>${escapeHTML(entry.msg)}</p>
+  </div>
+ `).join("")||"<p>No messages yet. Be the first! ♡</p>";
 }
 
-document.getElementById("charname").addEventListener("input",e=>{
- document.getElementById("avatarname").textContent=e.target.value;
-});
+/* STARTUP */
 
-renderChoices();
-renderAvatar();
-renderWardrobe();
-updateCoins();
-   
-<script>
-function show(id){
-  document.querySelectorAll("main section").forEach(section=>{
-    section.classList.remove("active");
-  });
+function startWebsite(){
+ document.getElementById("charname").value=
+ localStorage.getItem("charname")||"My Dream Girl";
 
-  const page=document.getElementById(id);
-  if(page) page.classList.add("active");
+ document.getElementById("charname").addEventListener("input",event=>{
+  localStorage.setItem("charname",event.target.value);
+  renderAvatar();
+ });
 
-  if(id==="shop") renderShop();
-  if(id==="guestbook") renderMessages();
+ document.getElementById("username").value=
+ localStorage.getItem("username")||"";
 
-  window.scrollTo({top:0,behavior:"smooth"});
+ document.getElementById("bio").value=
+ localStorage.getItem("bio")||"";
+
+ document.getElementById("profilename").textContent=
+ localStorage.getItem("username")||"Internet Angel";
+
+ renderChoices();
+ renderAvatar();
+ renderWardrobe();
+ renderShop();
+ renderMessages();
+ updateCoins();
 }
+
+startWebsite();
 </script>
+
 </body>
 </html>
