@@ -574,6 +574,21 @@ renderChoices();
 renderAvatar();
 renderWardrobe();
 updateCoins();
+   
+<script>
+function show(id){
+  document.querySelectorAll("main section").forEach(section=>{
+    section.classList.remove("active");
+  });
+
+  const page=document.getElementById(id);
+  if(page) page.classList.add("active");
+
+  if(id==="shop") renderShop();
+  if(id==="guestbook") renderMessages();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 </script>
 </body>
 </html>
