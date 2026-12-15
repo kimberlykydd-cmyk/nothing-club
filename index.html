@@ -3,400 +3,817 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nothing Club ♡ Doll World</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root{
- --pink:#ff75bd;--hot:#f044a0;--purple:#a58aff;
- --blue:#a9ddff;--yellow:#ffe89a;--ink:#63446d;
- --white:#fffaff;--shadow:#d9b3dc;
-}
-*{box-sizing:border-box}
-body{
- margin:0;font-family:Nunito,sans-serif;color:var(--ink);
- background:
- radial-gradient(circle at 10% 10%,#ffd9ee,transparent 32%),
- radial-gradient(circle at 90% 20%,#d7eaff,transparent 32%),
- linear-gradient(145deg,#fff3fa,#f0eaff,#eaf8ff);
- min-height:100vh;
-}
-button,input,textarea{font:inherit}
-button{
- border:2px solid white;border-radius:16px;padding:11px 15px;
- background:linear-gradient(135deg,#ffb8df,#d8c5ff,#bceaff);
- color:#684b76;font-weight:900;cursor:pointer;
- box-shadow:0 4px 0 #d4b6df;transition:.18s;margin:3px;
-}
-button:hover{transform:translateY(-2px);filter:saturate(1.15)}
-button:active{transform:translateY(2px);box-shadow:0 1px 0 #d4b6df}
-button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-header{
- position:sticky;top:0;z-index:20;background:#fffaf0eF;
- backdrop-filter:blur(14px);padding:12px 5%;
- display:flex;justify-content:space-between;align-items:center;
- border-bottom:2px solid white;
-}
-.logo{
- font-size:25px;font-weight:1000;letter-spacing:-1px;
- background:linear-gradient(90deg,#f044a0,#9774ed,#52bde5);
- color:transparent;background-clip:text;
-}
-.wallet{
- background:#fff0f8;border:2px solid white;padding:9px 15px;
- border-radius:25px;font-weight:1000;
-}
-nav{
- display:flex;justify-content:center;flex-wrap:wrap;gap:6px;
- padding:10px;background:#ffffffb9;border-bottom:1px solid white;
-}
-nav button{font-size:11px;padding:9px 11px}
-nav button.selected{background:#f5b8df;box-shadow:0 3px 0 #d68cbd}
-main{max-width:1100px;margin:auto;padding:22px 16px 60px}
-.page{display:none;animation:appear .3s ease}
-.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-h1{font-size:clamp(32px,7vw,52px);line-height:1.1;margin:10px 0;letter-spacing:-2px}
-h2{letter-spacing:-.7px}
-p{line-height:1.5}
-.hero{
- text-align:center;padding:38px 18px;border:3px solid white;
- border-radius:30px;background:linear-gradient(135deg,#ffc8e6,#e3d5ff,#c9efff);
- box-shadow:0 12px 28px #bc91d944;
-}
-.hero h1{
- background:linear-gradient(90deg,#ef4fa5,#9774ed,#52bde5);
- color:transparent;background-clip:text;
-}
-.hero-art{font-size:76px;animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-10px) rotate(5deg)}}
-.card{
- background:#ffffffdc;border:2px solid white;border-radius:23px;
- padding:20px;margin:15px 0;box-shadow:0 8px 24px #c5a4d51b;
-}
-.preview{
- text-align:center;padding:18px;border:2px solid white;
- border-radius:22px;background:radial-gradient(circle,#fff,#ffe2f2,#e6e1ff);
-}
-.doll{
- min-height:210px;display:flex;flex-direction:column;
- justify-content:center;align-items:center;
- font-size:48px;line-height:1.25;
- filter:drop-shadow(0 5px 3px #b68bc344);
-}
-.doll .head{font-size:76px}
-.doll .outfit{font-size:60px}
-.doll .shoes{font-size:42px}
-.tag{
- display:inline-block;background:#ffe8f6;border:1px solid white;
- border-radius:20px;padding:5px 11px;font-size:11px;font-weight:1000;
-}
-input,textarea{
- width:100%;padding:12px;margin:7px 0;border:2px solid #f1d9ed;
- border-radius:14px;background:#fffaff;color:var(--ink);outline:none;
-}
-textarea{min-height:85px;resize:vertical}
-input:focus,textarea:focus{border-color:#e69bcf}
-.options{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.options button{font-size:21px;padding:9px 12px}
-.options button.selected{background:#ffb9df;outline:2px solid #ed83c1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.item{
- text-align:center;padding:14px;border:2px solid white;border-radius:19px;
- background:linear-gradient(145deg,#fff,#fff0f8);box-shadow:0 5px 14px #d8b9dd22;
-}
-.item .emoji{font-size:43px;margin:6px}
-.item p{margin:5px 0}
-.item button{width:100%;margin-top:7px}
-.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.row>*{flex:1;min-width:0}
-.spread{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.bar{height:12px;background:#eee0f2;border-radius:20px;overflow:hidden}
-.bar span{display:block;height:100%;background:linear-gradient(90deg,#f5a8d1,#b8a4f5,#9ddaf2);transition:.3s}
-.muted{color:#a18eaa}
-.small{font-size:12px}
-.center{text-align:center}
-.divider{height:1px;background:#f0e5f2;margin:17px 0}
-.room{
- min-height:280px;border:3px solid white;border-radius:24px;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- text-align:center;gap:13px;background:linear-gradient(#fbd8ec,#e5ddff,#d5efff);
- overflow:hidden;padding:20px;
-}
-.room .furniture{font-size:40px;letter-spacing:7px}
-.room .floor{font-size:28px}
-.pet-face{font-size:95px;text-align:center}
-.spin{
- width:120px;height:120px;border-radius:50%;margin:16px auto;
- display:grid;place-items:center;font-size:42px;
- border:5px solid white;outline:3px solid #f7a8d4;
- background:conic-gradient(#ffd0e8 0 25%,#ded1ff 25% 50%,#bcecff 50% 75%,#fff0b0 75%);
- box-shadow:0 6px 0 #d9b8df;
- transition:transform 1.2s cubic-bezier(.2,.85,.25,1);
-}
-.photo{
- max-width:360px;margin:15px auto;padding:24px;text-align:center;
- border:4px solid white;border-radius:24px;
- background:linear-gradient(145deg,#ffb8df,#dfd0ff,#c5edff);
- box-shadow:0 8px 20px #ba9bcf55;
-}
-.photo .doll{min-height:170px}
-.message{padding:14px;background:#fff4fa;border:1px solid white;border-radius:16px;margin:10px 0}
-.toast{
- position:fixed;bottom:20px;left:50%;transform:translate(-50%,100px);
- background:white;border:2px solid #f4c3e3;border-radius:30px;
- padding:13px 21px;box-shadow:0 8px 25px #bca1d522;
- z-index:100;font-weight:900;transition:.3s;text-align:center;
- max-width:90%;
-}
-.toast.show{transform:translate(-50%,0)}
-footer{text-align:center;padding:28px;color:#a28fa8;font-size:12px}
-@media(max-width:600px){
- header{padding:10px 12px}.logo{font-size:20px}
- nav{gap:4px;padding:8px 3px}nav button{font-size:10px;padding:8px 7px}
- main{padding:13px 10px 40px}.card{padding:15px}.hero{padding:28px 12px}
-}
-@media print{
- body *{visibility:hidden}
- #photoCard,#photoCard *{visibility:visible}
- #photoCard{position:absolute;left:0;top:0;width:100%;max-width:100%}
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nothing Club ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
- <div class="logo">NOTHING CLUB. ♡</div>
- <div class="wallet">🪙 <span id="coins">100</span></div>
+<header class="topbar">
+  <div class="logo">NOTHING CLUB<span>♡</span></div>
+  <div class="wallet">🪙 <span id="coins">100</span></div>
 </header>
 
-<nav id="navigation">
- <button class="selected" data-page="home">♡ HOME</button>
- <button data-page="avatar">💋 DOLLS</button>
- <button data-page="shop">🛍️ BOUTIQUE</button>
- <button data-page="pets">🐱 PETS</button>
- <button data-page="room">🏡 MY ROOM</button>
- <button data-page="cafe">🧋 CAFÉ</button>
- <button data-page="arcade">🎮 ARCADE</button>
- <button data-page="photo">📸 PHOTO</button>
- <button data-page="profile">💗 PROFILE</button>
- <button data-page="guestbook">💌 LOVE NOTES</button>
+<nav class="navigation">
+  <button data-page="home">HOME</button>
+  <button data-page="fashion">FASHION</button>
+  <button data-page="boutique">BOUTIQUE</button>
+  <button data-page="pets">PETS</button>
+  <button data-page="room">MY ROOM</button>
+  <button data-page="cafe">CAFÉ</button>
+  <button data-page="arcade">ARCADE</button>
+  <button data-page="profile">PROFILE</button>
+  <button data-page="guestbook">GUESTBOOK</button>
 </nav>
 
 <main>
+
+<!-- HOME -->
 <section class="page active" id="home">
- <div class="hero">
-  <p>✧ THE INTERNET'S CUTEST LITTLE CLUB ✧</p>
-  <div class="hero-art">💋🎀💿</div>
-  <h1>Welcome to<br>Nothing Club!</h1>
-  <p>Big doll energy. Tiny cute details. Your world, your rules.</p>
-  <button data-go="avatar">CREATE YOUR DOLL 💗</button>
-  <button data-go="room">ENTER MY WORLD ✨</button>
- </div>
-
- <div class="card center">
-  <h2>🎡 Daily Lucky Wheel</h2>
-  <p class="muted small">Spin once a day for 10–30 bonus coins!</p>
-  <div class="spin" id="spinWheel">🎡</div>
-  <button id="spinButton">SPIN MY WHEEL ✨</button>
-  <p id="spinStatus" class="small muted">Your lucky day starts here!</p>
- </div>
-
- <div class="card">
-  <h2>💌 A little reminder</h2>
-  <p id="quote">You're a whole masterpiece, babe. ♡</p>
-  <button id="newQuote">NEW QUOTE ✨</button>
- </div>
-
- <div class="card">
-  <div class="spread"><h2>🌸 Daily missions</h2><b id="taskCount">0/3</b></div>
-  <div class="bar"><span id="taskBar" style="width:0%"></span></div>
-  <div id="homeTasks"></div>
- </div>
-
- <div class="card">
-  <h2>♡ Your universe</h2>
-  <div class="grid">
-   <div class="item"><div class="emoji">💋</div><b>Fashion</b><button data-go="avatar">PLAY</button></div>
-   <div class="item"><div class="emoji">🐱</div><b>Pet Paradise</b><button data-go="pets">PLAY</button></div>
-   <div class="item"><div class="emoji">🏡</div><b>Dream Room</b><button data-go="room">PLAY</button></div>
-   <div class="item"><div class="emoji">🧋</div><b>Club Café</b><button data-go="cafe">PLAY</button></div>
+  <div class="hero">
+    <div class="hero-sticker">★ DOLL WORLD ★</div>
+    <p class="eyebrow">WELCOME TO YOUR NEW OBSESSION</p>
+    <h1>IT'S A DOLL<br>THING, BABY.</h1>
+    <p>Fashion, friends, shopping and a little bit of drama.</p>
+    <button class="pink-btn" data-go="fashion">CREATE YOUR DOLL 💋</button>
+    <div class="hero-doll">💄 🎀 👛</div>
   </div>
- </div>
+
+  <div class="card">
+    <h2>♡ DAILY CHECK-IN</h2>
+    <p id="dailyQuote">You're the main character, babe.</p>
+    <button id="newQuote">NEW QUOTE ✨</button>
+  </div>
+
+  <div class="card">
+    <h2>YOUR DAILY MISSIONS</h2>
+    <div id="dailyTasks"></div>
+  </div>
+
+  <div class="card">
+    <h2>EXPLORE THE CLUB</h2>
+    <div class="grid">
+      <button data-go="fashion">💋 Fashion</button>
+      <button data-go="boutique">🛍️ Boutique</button>
+      <button data-go="pets">🐱 Pets</button>
+      <button data-go="room">🏠 Room</button>
+      <button data-go="cafe">☕ Café</button>
+      <button data-go="arcade">🎮 Arcade</button>
+    </div>
+  </div>
 </section>
 
-<section class="page" id="avatar">
- <h1>Doll Factory 💋</h1>
- <p>Serving looks is your full-time job, babe.</p>
- <div class="card">
-  <input id="charname" maxlength="24" placeholder="Name your doll">
-  <div class="preview">
-   <div id="character" class="doll"></div>
-   <h2 id="avatarname">Mimi</h2>
-   <span class="tag">CERTIFIED IT GIRL ♡</span>
+<!-- FASHION -->
+<section class="page" id="fashion">
+  <h1>THE DOLL STUDIO 💋</h1>
+  <p>Make a look. Break some hearts.</p>
+
+  <div class="card">
+    <input id="dollName" maxlength="24" placeholder="Name your doll...">
+
+    <div class="doll-preview">
+      <div id="dollAvatar">🎀<br>💇🏻‍♀️<br>💋<br>👗<br>👠</div>
+      <h2 id="dollDisplayName">YOUR DOLL</h2>
+      <span>THE IT GIRL ✧</span>
+    </div>
+
+    <h3>HAIR</h3>
+    <div class="options" id="hairOptions"></div>
+
+    <h3>MAKEUP & FACE</h3>
+    <div class="options" id="faceOptions"></div>
+
+    <h3>OUTFITS</h3>
+    <div class="options" id="outfitOptions"></div>
+
+    <h3>ACCESSORIES</h3>
+    <div class="options" id="accessoryOptions"></div>
+
+    <h3>SHOES</h3>
+    <div class="options" id="shoeOptions"></div>
+
+    <button id="saveLook">SAVE MY LOOK ♡</button>
+    <button id="randomLook">SURPRISE ME 🎲</button>
+
+    <h2>MY SAVED LOOKS</h2>
+    <div class="grid" id="savedLooks"></div>
   </div>
-  <h3>Skin tone</h3><div class="options" id="skin"></div>
-  <h3>Hair style</h3><div class="options" id="hairStyle"></div>
-  <h3>Hair colour</h3><div class="options" id="hair"></div>
-  <h3>Face</h3><div class="options" id="face"></div>
-  <h3>Outfit</h3><div class="options" id="clothes"></div>
-  <h3>Accessories</h3><div class="options" id="accessories"></div>
-  <h3>Shoes</h3><div class="options" id="shoes"></div>
-  <h3>Pose</h3><div class="options" id="pose"></div>
-  <div class="row">
-   <button id="saveLook">SAVE MY LOOK ♡</button>
-   <button id="randomLook">SURPRISE ME 🎲</button>
-  </div>
-  <div class="divider"></div>
-  <h2>My wardrobe</h2><div id="wardrobe" class="grid"></div>
-  <h2>Saved looks</h2><div id="savedLooks" class="grid"></div>
- </div>
 </section>
 
-<section class="page" id="shop">
- <h1>The Doll Boutique 🛍️</h1>
- <div class="card spread"><h2>My wallet</h2><h2>🪙 <span id="shopcoins">100</span></h2></div>
- <div class="card">
-  <h2>Free daily gift 🎁</h2>
-  <button id="dailyGift">CLAIM +25 COINS</button>
- </div>
- <div class="card"><h2>Shop categories</h2><div class="options" id="shopFilters"></div></div>
- <div class="grid" id="products"></div>
+<!-- BOUTIQUE -->
+<section class="page" id="boutique">
+  <h1>THE BOUTIQUE 🛍️</h1>
+
+  <div class="card">
+    <h2>YOUR WALLET</h2>
+    <h2>🪙 <span id="shopCoins">100</span></h2>
+    <button id="dailyGift">COLLECT DAILY GIFT +25</button>
+  </div>
+
+  <div class="card">
+    <h2>SHOP BY CATEGORY</h2>
+    <div class="options" id="shopCategories"></div>
+  </div>
+
+  <div class="grid" id="shopItems"></div>
 </section>
 
+<!-- PETS -->
 <section class="page" id="pets">
- <h1>Pet Paradise 🐱</h1>
- <div class="card">
-  <div class="preview">
-   <div class="pet-face" id="petFace">🐱</div>
-   <h2 id="petName">Mochi</h2><span class="tag">YOUR BABY ♡</span>
+  <h1>THE PET CLUB 🐱</h1>
+
+  <div class="card center">
+    <div id="petEmoji" class="pet-display">🐱</div>
+    <h2 id="petName">MOCHI</h2>
+    <p id="petMood">Feeling fabulous!</p>
+
+    <h3>HAPPINESS</h3>
+    <div class="bar"><span id="petHappiness" style="width:70%"></span></div>
+    <p id="happinessText">70%</p>
+
+    <button id="feedPet">FEED 🍓 · 5 COINS</button>
+    <button id="playPet">PLAY 🧶</button>
+    <button id="cuddlePet">CUDDLE 💗</button>
   </div>
-  <div class="spread"><b>Happiness</b><b id="happinessLabel">70%</b></div>
-  <div class="bar"><span id="happinessBar" style="width:70%"></span></div>
-  <p class="center muted" id="petMood">Feeling cute!</p>
-  <div class="row">
-   <button id="feedPet">🍓 FEED · 5 COINS</button>
-   <button id="playPet">🧶 PLAY FREE</button>
+
+  <div class="card">
+    <h2>ADOPT A NEW BESTIE</h2>
+    <div class="grid" id="petChoices"></div>
   </div>
-  <button id="petLove">💗 GIVE A CUDDLE</button>
- </div>
- <div class="card"><h2>Adopt a bestie</h2><div class="grid" id="petChoices"></div></div>
 </section>
 
+<!-- ROOM -->
 <section class="page" id="room">
- <h1>My Dream Bedroom 🏡</h1>
- <div class="card">
-  <div class="room" id="roomPreview">
-   <div id="roomTop">☁️ ✨ 🌙</div>
-   <div class="big" id="roomBed">🛏️</div>
-   <div class="furniture" id="roomFurniture">🧸 🌷 🪞</div>
-   <div class="floor" id="roomFloor">🩷 🤍 🩷</div>
-   <b id="roomTitle">My cozy bedroom ♡</b>
+  <h1>MY DREAM HOUSE 🏠</h1>
+
+  <div class="card">
+    <div id="roomPreview" class="room-preview">
+      <div id="roomWall">🌸 ✨ 🦋</div>
+      <div id="roomBed">🛏️</div>
+      <div id="roomFurniture">🪞 🧸 🌷</div>
+      <div id="roomDecor">💗 💗 💗</div>
+      <h2 id="roomTitle">MY PINK PALACE</h2>
+    </div>
+
+    <input id="roomName" maxlength="30" placeholder="Name your room">
+
+    <h3>WALLPAPER</h3>
+    <div class="options" id="wallOptions"></div>
+
+    <h3>FURNITURE</h3>
+    <div class="options" id="furnitureOptions"></div>
+
+    <h3>DECORATIONS</h3>
+    <div class="options" id="decorOptions"></div>
+
+    <button id="saveRoom">SAVE MY ROOM ♡</button>
   </div>
-  <input id="roomName" maxlength="30" placeholder="Name your room">
-  <h3>Wall colours</h3><div class="options" id="wallChoices"></div>
-  <h3>Beds</h3><div class="options" id="furnitureChoices"></div>
-  <h3>Decorations</h3><div class="options" id="decorChoices"></div>
-  <div class="row">
-   <button id="toggleLamp">💡 LAMP ON/OFF</button>
-   <button id="fluffBed">☁️ FLUFF BED</button>
-  </div>
-  <button id="saveRoom">SAVE MY ROOM ♡</button>
-  <div id="roomInventory" class="grid"></div>
- </div>
 </section>
 
+<!-- CAFE -->
 <section class="page" id="cafe">
- <h1>Pretty Please Café 🧋</h1>
- <div class="hero"><div class="hero-art">🍓🧋🍰</div><h2>Serving looks AND treats!</h2></div>
- <div class="card">
-  <h2>Today's menu</h2><div class="grid" id="menu"></div>
-  <h3>Choose a topping</h3><div class="options" id="cafeToppings"></div>
-  <p class="small muted">Treats served today: <b id="cafeCount">0</b></p>
- </div>
- <div class="card center">
-  <h2>Your order</h2><div class="big" id="drinkEmoji">🧋</div>
-  <h3 id="drinkName">Waiting for an order...</h3>
-  <p id="drinkMessage">Choose something yummy!</p>
-  <button id="serveDrink" disabled>SERVE ORDER ♡</button>
- </div>
+  <h1>THE DOLL CAFÉ ☕</h1>
+
+  <div class="hero">
+    <h2>GOOD TASTE ONLY.</h2>
+    <p>Make your favourite drinks and serve your customers.</p>
+  </div>
+
+  <div class="card">
+    <h2>THE MENU</h2>
+    <div class="grid" id="cafeMenu"></div>
+  </div>
+
+  <div class="card center">
+    <div class="pet-display" id="drinkEmoji">🧋</div>
+    <h2 id="drinkName">NO ORDER YET</h2>
+    <p id="drinkMessage">Choose something from the menu!</p>
+    <button id="serveDrink">SERVE ORDER ♡</button>
+  </div>
 </section>
 
+<!-- ARCADE -->
 <section class="page" id="arcade">
- <h1>Pixel Princess Arcade 🎮</h1>
- <div class="card">
-  <h2>🔮 Guess the magic number</h2>
-  <p>Guess between 1 and 10. Win 15 coins!</p>
-  <input id="guess" type="number" min="1" max="10" placeholder="Your guess">
-  <button id="guessButton">GUESS!</button>
-  <button id="newNumber">NEW NUMBER 🎲</button>
-  <p id="guessResult">Ready when you are, doll!</p>
-  <p>Winning streak: <b id="guessStreak">0</b> 🔥</p>
- </div>
- <div class="card center">
-  <h2>⭐ Star tapper</h2><h1 id="taps">0</h1>
-  <p>Every 10 taps earns 5 coins!</p>
-  <button id="tapStar">TAP THE STAR ⭐</button>
- </div>
- <div class="card">
-  <h2>🎲 Random challenge</h2><p id="challenge">Ready for a challenge?</p>
-  <button id="challengeButton">SURPRISE ME</button>
- </div>
+  <h1>THE ARCADE 🎮</h1>
+
+  <div class="card center">
+    <h2>GUESS THE NUMBER 🔮</h2>
+    <p>Guess a number between 1 and 10!</p>
+    <input type="number" id="guessInput" min="1" max="10" placeholder="Your guess">
+    <button id="guessButton">GUESS!</button>
+    <p id="guessResult"></p>
+  </div>
+
+  <div class="card center">
+    <h2>STAR TAP CHALLENGE ⭐</h2>
+    <h1 id="tapCount">0</h1>
+    <p>Every 10 taps earns 5 coins!</p>
+    <button id="tapStar">TAP THE STAR ⭐</button>
+  </div>
+
+  <div class="card center">
+    <h2>RANDOM DOLL MISSION 🎲</h2>
+    <p id="missionText">Ready for a challenge?</p>
+    <button id="newMission">GIVE ME A MISSION</button>
+  </div>
 </section>
 
-<section class="page" id="photo">
- <h1>Doll Photo Studio 📸</h1>
- <div class="card center">
-  <div class="options" id="photoFrames">
-   <button class="selected" data-frame="pink">💗 Pink</button>
-   <button data-frame="purple">💜 Purple</button>
-   <button data-frame="blue">🩵 Ice</button>
-   <button data-frame="star">🌙 Starry</button>
-  </div>
-  <input id="photoCaption" maxlength="45" placeholder="Write your photo caption">
-  <div id="photoCard" class="photo">
-   <p>♡ NOTHING CLUB PHOTOS ♡</p>
-   <div id="photoAvatar" class="doll"></div>
-   <h2 id="photoName">Mimi</h2>
-   <span class="tag">IT GIRL CERTIFIED</span>
-   <p id="captionDisplay">Too glam to give a damn! 💋</p>
-   <p class="small">nothing club. · 2026</p>
-  </div>
-  <button id="updatePhoto">SYNC MY DOLL</button>
-  <button id="printPhoto">PRINT / SAVE PDF 📸</button>
- </div>
-</section>
-
+<!-- PROFILE -->
 <section class="page" id="profile">
- <h1>My Doll Profile 💗</h1>
- <div class="card">
-  <div class="preview"><div class="big">💋</div><h2 id="profileName">Internet Angel</h2><span class="tag">CLUB MEMBER</span><p id="profileStatus">Living my doll life ♡</p></div>
-  <label>Username</label><input id="username" maxlength="24">
-  <label>About me</label><textarea id="bio" maxlength="250"></textarea>
-  <label>Status</label><input id="status" maxlength="60">
-  <button id="saveProfile">SAVE PROFILE ♡</button><p id="profileMessage"></p>
-  <div class="divider"></div><h2>My stats</h2>
-  <div class="grid">
-   <div class="item">🪙<b id="statCoins">100</b><p>Coins</p></div>
-   <div class="item">🎀<b id="statLooks">0</b><p>Saved looks</p></div>
-   <div class="item">🛍️<b id="statItems">1</b><p>Items</p></div>
-   <div class="item">⭐<b id="statTaps">0</b><p>Star taps</p></div>
+  <h1>MY DOLL PROFILE 💗</h1>
+
+  <div class="card">
+    <div class="doll-preview">
+      <div class="pet-display">💋</div>
+      <h2 id="profileDisplayName">YOUR PROFILE</h2>
+      <span>OFFICIAL CLUB MEMBER</span>
+    </div>
+
+    <label>USERNAME</label>
+    <input id="username" maxlength="24" placeholder="Your username">
+
+    <label>ABOUT ME</label>
+    <textarea id="aboutMe" maxlength="250" placeholder="Tell us about yourself..."></textarea>
+
+    <label>MY STATUS</label>
+    <input id="myStatus" maxlength="60" placeholder="What's your vibe?">
+
+    <button id="saveProfile">SAVE PROFILE ♡</button>
+    <p id="profileMessage"></p>
+
+    <h2>MY STATS</h2>
+    <div class="grid">
+      <div class="stat">🪙 <b id="statCoins">100</b><p>COINS</p></div>
+      <div class="stat">🎀 <b id="statLooks">0</b><p>LOOKS</p></div>
+      <div class="stat">🛍️ <b id="statItems">1</b><p>ITEMS</p></div>
+      <div class="stat">⭐ <b id="statTaps">0</b><p>TAPS</p></div>
+    </div>
   </div>
- </div>
 </section>
 
+<!-- GUESTBOOK -->
 <section class="page" id="guestbook">
- <h1>Love Notes 💌</h1>
- <div class="card">
-  <h2>Leave a little sparkle!</h2>
-  <input id="guestName" maxlength="30" placeholder="Your name">
-  <textarea id="guestMessage" maxlength="300" placeholder="Write something sweet..."></textarea>
-  <button id="signGuestbook">SIGN THE GUESTBOOK ♡</button>
- </div>
- <div id="messages"></div>
+  <h1>THE LOVE WALL 💌</h1>
+
+  <div class="card">
+    <h2>LEAVE SOME LOVE!</h2>
+    <input id="guestName" maxlength="30" placeholder="Your name">
+    <textarea id="guestMessage" maxlength="300" placeholder="Write something sweet..."></textarea>
+    <button id="signGuestbook">POST MESSAGE ♡</button>
+  </div>
+
+  <div id="guestMessages"></div>
 </section>
+
 </main>
 
-<footer>♡ NOTHING CLUB ♡<br>TOO GLAM TO BE ORDINARY · MADE WITH LOVE</footer>
-<div class="toast" id="toast"></div>
+<footer>
+  NOTHING CLUB ♡
+  <p>TOO GLAM TO GIVE A DAMN.</p>
+  <p>EST. 2000 · MADE WITH LOVE 💋</p>
+</footer>
 
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+/* =================================
+   NOTHING CLUB ♡
+   Y2K GLAM DOLL AESTHETIC
+================================= */
+
+:root {
+  --pink: #ff168b;
+  --hotpink: #ff4bab;
+  --lightpink: #ffc5e3;
+  --pale: #fff0f8;
+  --black: #171017;
+  --purple: #a85bce;
+  --silver: #ded9e5;
+  --white: #ffffff;
+  --text: #301527;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, #ffb5dc 0, transparent 28%),
+    radial-gradient(circle at 90% 20%, #e5b4ff 0, transparent 30%),
+    linear-gradient(135deg, #fff0f8, #ffd5e9, #f2d9ff);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 2px solid white;
+  border-radius: 14px;
+  padding: 12px 17px;
+  margin: 4px;
+  font-weight: 1000;
+  color: white;
+  background: linear-gradient(135deg, #ff168b, #ff66b5);
+  box-shadow:
+    0 4px 0 #b90962,
+    0 7px 15px #ff168b30;
+  transition: .2s ease;
+  text-transform: uppercase;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 0 #b90962, 0 10px 20px #ff168b44;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b90962;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* HEADER */
+
+.topbar {
+  min-height: 76px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(100deg, #171017, #35152c, #171017);
+  border-bottom: 4px solid #ff4bab;
+  box-shadow: 0 5px 25px #9c175b44;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.logo {
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 1000;
+  letter-spacing: 2px;
+  color: white;
+  text-shadow: 2px 2px #ff168b, 0 0 15px #ff4bab;
+}
+
+.logo span {
+  color: #ff168b;
+  margin-left: 5px;
+}
+
+.wallet {
+  color: #28111f;
+  font-weight: 1000;
+  background: linear-gradient(135deg, #fff, #e7dce9, #fff);
+  border: 2px solid #ff8cc9;
+  border-radius: 30px;
+  padding: 10px 17px;
+  box-shadow: 0 0 15px #ff168b66;
+}
+
+/* NAVIGATION */
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 12px;
+  background: #241321;
+  border-bottom: 3px solid #ff168b;
+}
+
+.navigation button {
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 10px 13px;
+  background: linear-gradient(135deg, #ff4bab, #b60b67);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 #790943;
+}
+
+.navigation button.selected,
+.navigation button:focus {
+  background: linear-gradient(135deg, #fff, #ffc5e3);
+  color: #a50056;
+}
+
+/* MAIN */
+
+main {
+  width: min(1100px, 94%);
+  margin: auto;
+  padding: 28px 0 60px;
+}
+
+.page {
+  display: none;
+  animation: enter .35s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  font-size: clamp(32px, 7vw, 58px);
+  line-height: 1.05;
+  font-weight: 1000;
+  letter-spacing: -2px;
+  color: #f00c83;
+  text-shadow: 2px 2px white, 4px 4px #b45a92;
+  text-align: center;
+}
+
+h2 {
+  color: #ed1689;
+  letter-spacing: 1px;
+  font-size: 22px;
+}
+
+h3 {
+  color: #a50962;
+  letter-spacing: 1px;
+  margin-top: 25px;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* HERO */
+
+.hero {
+  text-align: center;
+  padding: 48px 20px;
+  margin-bottom: 25px;
+  border: 4px solid white;
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, #ff168b, #f77cbd 50%, #b85bd4);
+  box-shadow:
+    0 10px 0 #a40c61,
+    0 15px 30px #b90e6944;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "✦ ♡ ✧ ★ ♡ ✦";
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 20px;
+  color: #ffffffaa;
+}
+
+.hero h1 {
+  color: white;
+  text-shadow: 3px 3px #c40068, 5px 5px #65103f;
+}
+
+.hero p {
+  font-weight: 800;
+}
+
+.hero-sticker {
+  display: inline-block;
+  padding: 9px 18px;
+  background: #171017;
+  color: #ff76bd;
+  border: 2px solid white;
+  border-radius: 30px;
+  font-weight: 1000;
+  letter-spacing: 2px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.hero-doll {
+  font-size: 65px;
+  margin: 20px 0 5px;
+  filter: drop-shadow(0 5px 5px #73003f55);
+}
+
+.pink-btn {
+  background: linear-gradient(135deg, #fff, #ffb7db);
+  color: #a80059;
+  box-shadow: 0 5px 0 #9c1558;
+}
+
+/* CARDS */
+
+.card {
+  padding: 24px;
+  margin: 20px 0;
+  border-radius: 22px;
+  border: 3px solid white;
+  background: #fff9fded;
+  box-shadow: 0 7px 20px #c5277930;
+  position: relative;
+}
+
+.card h2 {
+  border-bottom: 2px dashed #ffc0df;
+  padding-bottom: 12px;
+}
+
+/* LEOPARD PRINT ACCENT */
+
+.card::after {
+  content: "♡";
+  position: absolute;
+  top: 13px;
+  right: 17px;
+  color: #ff8ac7;
+  font-size: 23px;
+  pointer-events: none;
+}
+
+/* INPUTS */
+
+input,
+textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 2px solid #ffc1df;
+  border-radius: 13px;
+  background: white;
+  color: #43152e;
+  outline: none;
+  box-shadow: inset 0 2px 5px #f6c6e044;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #ff168b;
+  box-shadow: 0 0 0 3px #ff168b22;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 1000;
+  color: #a50962;
+}
+
+/* GRIDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 13px;
+  margin-top: 15px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.options button {
+  font-size: 25px;
+  padding: 9px 14px;
+  background: linear-gradient(135deg, #ffb8dd, #ec69b0);
+  box-shadow: 0 4px 0 #b72b75;
+}
+
+/* DOLL PREVIEW */
+
+.doll-preview {
+  text-align: center;
+  padding: 28px 15px;
+  margin: 15px 0;
+  border: 4px solid white;
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at top, white, #ffd6eb, #e9c1ff);
+  box-shadow: 0 8px 20px #bd4b9233;
+}
+
+#dollAvatar {
+  font-size: 53px;
+  line-height: 1.25;
+  min-height: 220px;
+  filter: drop-shadow(0 5px 3px #bd579c44);
+}
+
+.doll-preview span {
+  background: #171017;
+  color: #ff8bc8;
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 1000;
+}
+
+/* SHOP ITEMS */
+
+.item,
+.stat {
+  text-align: center;
+  padding: 17px 12px;
+  background: linear-gradient(145deg, #fff, #ffe4f2);
+  border: 2px solid white;
+  border-radius: 18px;
+  box-shadow: 0 5px 14px #c9277c22;
+}
+
+.item .emoji {
+  font-size: 43px;
+  margin: 10px;
+}
+
+.item p {
+  font-weight: 900;
+}
+
+.item button {
+  width: 95%;
+}
+
+/* PETS */
+
+.center {
+  text-align: center;
+}
+
+.pet-display {
+  font-size: 90px;
+  text-align: center;
+  filter: drop-shadow(0 5px 5px #ff5ba944);
+}
+
+.bar {
+  height: 15px;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #f3d8e8;
+  border: 2px solid white;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ff168b, #ff9dd0);
+  border-radius: 30px;
+  transition: width .3s;
+}
+
+/* ROOM */
+
+.room-preview {
+  min-height: 300px;
+  padding: 25px;
+  margin-bottom: 20px;
+  border: 4px solid white;
+  border-radius: 25px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  background: linear-gradient(180deg, #ffcee6, #e9c7ff);
+  box-shadow: inset 0 -25px 0 #ed9fca;
+}
+
+#roomWall {
+  font-size: 32px;
+}
+
+#roomBed {
+  font-size: 85px;
+}
+
+#roomFurniture,
+#roomDecor {
+  font-size: 32px;
+  letter-spacing: 10px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  background: #171017;
+  color: #ff9dcc;
+  border-top: 4px solid #ff168b;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* TOAST */
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translate(-50%, 120px);
+  padding: 14px 22px;
+  background: #171017;
+  border: 2px solid #ff8bc8;
+  color: white;
+  border-radius: 30px;
+  font-weight: 900;
+  box-shadow: 0 5px 20px #ff168b66;
+  z-index: 100;
+  transition: .3s;
+  max-width: 90%;
+  text-align: center;
+}
+
+.toast.show {
+  transform: translate(-50%, 0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+  .topbar {
+    padding: 12px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .navigation {
+    gap: 4px;
+    padding: 8px 3px;
+  }
+
+  .navigation button {
+    font-size: 9px;
+    padding: 9px 8px;
+    margin: 1px;
+  }
+
+  main {
+    width: 94%;
+    padding-top: 18px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .hero {
+    padding: 35px 14px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+}
