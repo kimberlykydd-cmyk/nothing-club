@@ -1,4 +1,3 @@
-
 /* =================================
    NOTHING CLUB ♡
    PART 1: CORE + DOLL STUDIO
@@ -129,535 +128,89 @@ document.getElementById("dailyGift")?.addEventListener("click", () => {
   addCoins(25);
 });
 
-/* DOLL CUSTOMIZATION */
+/* =================================
+   NOTHING CLUB ♡
+   BRATZ-INSPIRED FASHION DOLL STUDIO
+================================= */
 
 const doll = {
-  hair: "💇🏻‍♀️",
-  face: "💋",
-  outfit: "👗",
-  accessory: "🎀",
-  shoes: "👠"
+  skin: "honey",
+  hair: "long-wave",
+  hairColor: "espresso",
+  face: "pink-glam",
+  outfit: "pink-set",
+  accessory: "bow",
+  shoes: "platforms"
 };
 
 const dollOptions = {
-  hair: ["💇🏻‍♀️", "👩🏻‍🦰", "👩🏽‍🦱", "👩🏾‍🦳", "👩🏼‍🦱", "👱🏻‍♀️"],
-  face: ["💋", "💄", "😊", "😘", "🥰", "😎"],
-  outfit: ["👗", "👚", "👘", "🩱", "🥻", "🩷"],
-  accessory: ["🎀", "👑", "👜", "🕶️", "💎", "🌸"],
-  shoes: ["👠", "👢", "👡", "👟", "🥿", "💗"]
+  skin: [
+    { value: "porcelain", label: "Porcelain" },
+    { value: "peach", label: "Peach" },
+    { value: "honey", label: "Honey" },
+    { value: "caramel", label: "Caramel" },
+    { value: "deep", label: "Deep" }
+  ],
+  hair: [
+    { value: "long-wave", label: "Long waves" },
+    { value: "high-ponytail", label: "High pony" },
+    { value: "curly", label: "Big curls" },
+    { value: "bob", label: "Sleek bob" },
+    { value: "pigtails", label: "Pigtails" },
+    { value: "straight", label: "Silky straight" }
+  ],
+  face: [
+    { value: "pink-glam", label: "Pink glam" },
+    { value: "soft-glam", label: "Soft glam" },
+    { value: "smokey", label: "Smokey eye" },
+    { value: "glitter", label: "Glitter" }
+  ],
+  outfit: [
+    { value: "pink-set", label: "Pink co-ord" },
+    { value: "denim", label: "Denim babe" },
+    { value: "party", label: "Party dress" },
+    { value: "street", label: "Street chic" },
+    { value: "fur", label: "Fur glam" },
+    { value: "black", label: "Little black fit" }
+  ],
+  accessory: [
+    { value: "bow", label: "Big bow" },
+    { value: "tiara", label: "Tiara" },
+    { value: "hoops", label: "Hoop earrings" },
+    { value: "sunnies", label: "Sunglasses" },
+    { value: "bag", label: "Mini handbag" },
+    { value: "sparkle", label: "Sparkles" }
+  ],
+  shoes: [
+    { value: "platforms", label: "Platform heels" },
+    { value: "boots", label: "Knee boots" },
+    { value: "sneakers", label: "Chunky sneakers" },
+    { value: "stilettos", label: "Stilettos" }
+  ]
 };
 
-function renderDoll() {
-  const avatar = document.getElementById("dollAvatar");
-
-  if (avatar) {
-    avatar.innerHTML = `
-      <div class="doll-stage">
-        <div>${doll.hair}</div>
-        <div>${doll.face}</div>
-        <div>${doll.outfit}</div>
-        <div>${doll.accessory}</div>
-        <div>${doll.shoes}</div>
-      </div>
-    `;
+const dollPalette = {
+  skin: {
+    porcelain: ["#ffe5d7", "#e9b9a5"],
+    peach: ["#f8cdb5", "#d99b83"],
+    honey: ["#d99a68", "#ad6948"],
+    caramel: ["#b97850", "#875038"],
+    deep: ["#75432f", "#4c2b22"]
+  },
+  hair: {
+    espresso: "#2b1720",
+    chocolate: "#573022",
+    blonde: "#e9bd55",
+    copper: "#a94e32",
+    pink: "#e85b9d",
+    purple: "#8152a8"
+  },
+  outfit: {
+    "pink-set": ["#ff4ca4", "#ffb4d9"],
+    denim: ["#527eaf", "#9fc6e8"],
+    party: ["#a64bd0", "#e9a8ff"],
+    street: ["#25202a", "#77717f"],
+    fur: ["#f1d6e5", "#d99abf"],
+    black: ["#17131c", "#514253"]
   }
-
-  const name = document.getElementById("dollName")?.value || "YOUR DOLL";
-  const display = document.getElementById("dollDisplayName");
-
-  if (display) display.textContent = name.toUpperCase();
-}
-
-function createDollOptions(type) {
-  const container = document.getElementById(type + "Options");
-  if (!container) return;
-
-  container.innerHTML = "";
-
-  dollOptions[type].forEach(emoji => {
-    const button = document.createElement("button");
-    button.textContent = emoji;
-
-    button.addEventListener("click", () => {
-      doll[type] = emoji;
-      renderDoll();
-    });
-
-    container.appendChild(button);
-  });
-}
-
-["hair", "face", "outfit", "accessory", "shoes"].forEach(createDollOptions);
-
-document.getElementById("dollName")?.addEventListener("input", renderDoll);
-
-document.getElementById("randomLook")?.addEventListener("click", () => {
-  Object.keys(doll).forEach(type => {
-    const choices = dollOptions[type];
-    doll[type] = choices[Math.floor(Math.random() * choices.length)];
-  });
-
-  renderDoll();
-  toast("NEW LOOK UNLOCKED! 🎀");
-});
-
-/* SAVE LOOKS */
-
-function renderSavedLooks() {
-  const container = document.getElementById("savedLooks");
-  if (!container) return;
-
-  container.innerHTML = "";
-
-  savedLooks.forEach((look, index) => {
-    const card = document.createElement("div");
-    card.className = "item";
-
-    const preview = document.createElement("div");
-    preview.className = "emoji";
-    preview.textContent = Object.values(look.doll).join(" ");
-
-    const title = document.createElement("p");
-    title.textContent = look.name;
-
-    const wear = document.createElement("button");
-    wear.textContent = "WEAR";
-    wear.addEventListener("click", () => {
-      Object.assign(doll, look.doll);
-      document.getElementById("dollName").value = look.name;
-      renderDoll();
-      toast("LOOK EQUIPPED! 💋");
-    });
-
-    card.append(preview, title, wear);
-    container.appendChild(card);
-  });
-}
-
-document.getElementById("saveLook")?.addEventListener("click", () => {
-  const name = document.getElementById("dollName").value.trim() || "MY DOLL";
-
-  savedLooks.push({
-    name,
-    doll: { ...doll }
-  });
-
-  localStorage.setItem("nc_looks", JSON.stringify(savedLooks));
-  renderSavedLooks();
-  updateWallet();
-  toast("LOOK SAVED! 💗");
-});
-
-renderDoll();
-renderSavedLooks();
-
-/* =================================
-   PART 2: BOUTIQUE + PETS + ROOM
-================================= */
-
-/* BOUTIQUE */
-
-const shopProducts = [
-  { name: "Pink Bow", emoji: "🎀", price: 15 },
-  { name: "Diamond Crown", emoji: "👑", price: 40 },
-  { name: "Luxury Bag", emoji: "👜", price: 30 },
-  { name: "Pink Dress", emoji: "👗", price: 25 },
-  { name: "High Heels", emoji: "👠", price: 20 },
-  { name: "Diamond Ring", emoji: "💍", price: 35 },
-  { name: "Cute Glasses", emoji: "🕶️", price: 15 },
-  { name: "Flower Clip", emoji: "🌸", price: 10 }
-];
-
-function renderShop() {
-  const container = document.getElementById("shopItems");
-  if (!container) return;
-
-  container.innerHTML = "";
-
-  shopProducts.forEach(product => {
-    const card = document.createElement("div");
-    card.className = "item";
-
-    const emoji = document.createElement("div");
-    emoji.className = "emoji";
-    emoji.textContent = product.emoji;
-
-    const name = document.createElement("p");
-    name.textContent = product.name;
-
-    const price = document.createElement("p");
-    price.textContent = "🪙 " + product.price;
-
-    const button = document.createElement("button");
-    const owned = inventory.includes(product.emoji);
-
-    button.textContent = owned ? "OWNED ♡" : "BUY";
-    button.disabled = owned;
-
-    button.addEventListener("click", () => {
-      if (!spendCoins(product.price)) return;
-
-      inventory.push(product.emoji);
-      saveGame();
-      renderShop();
-      toast("ITEM PURCHASED! 🛍️");
-    });
-
-    card.append(emoji, name, price, button);
-    container.appendChild(card);
-  });
-}
-
-renderShop();
-
-/* PET CLUB */
-
-const pets = [
-  { name: "MOCHI", emoji: "🐱" },
-  { name: "BUNNY", emoji: "🐰" },
-  { name: "CUPCAKE", emoji: "🐶" },
-  { name: "PEACH", emoji: "🐻" },
-  { name: "ANGEL", emoji: "🦄" },
-  { name: "COOKIE", emoji: "🐹" }
-];
-
-let currentPet = JSON.parse(
-  localStorage.getItem("nc_pet") ||
-  '{"name":"MOCHI","emoji":"🐱","happiness":70}'
-);
-
-function updatePet() {
-  document.getElementById("petEmoji").textContent = currentPet.emoji;
-  document.getElementById("petName").textContent = currentPet.name;
-  document.getElementById("happinessText").textContent =
-    currentPet.happiness + "%";
-
-  document.getElementById("petHappiness").style.width =
-    currentPet.happiness + "%";
-
-  document.getElementById("petMood").textContent =
-    currentPet.happiness > 70 ? "Feeling fabulous! 💗" :
-    currentPet.happiness > 30 ? "Could use some love! 🥺" :
-    "Needs attention! 💔";
-
-  localStorage.setItem("nc_pet", JSON.stringify(currentPet));
-}
-
-function changeHappiness(amount) {
-  currentPet.happiness = Math.max(
-    0,
-    Math.min(100, currentPet.happiness + amount)
-  );
-  updatePet();
-}
-
-document.getElementById("feedPet")?.addEventListener("click", () => {
-  if (!spendCoins(5)) return;
-  changeHappiness(15);
-  toast("YUMMY! 🍓");
-});
-
-document.getElementById("playPet")?.addEventListener("click", () => {
-  changeHappiness(10);
-  toast("YOUR PET LOVES PLAYTIME! 🧶");
-});
-
-document.getElementById("cuddlePet")?.addEventListener("click", () => {
-  changeHappiness(12);
-  toast("BIG CUDDLES! 💗");
-});
-
-const petContainer = document.getElementById("petChoices");
-
-if (petContainer) {
-  pets.forEach(pet => {
-    const button = document.createElement("button");
-    button.textContent = pet.emoji + " " + pet.name;
-
-    button.addEventListener("click", () => {
-      if (!spendCoins(30)) return;
-
-      currentPet = {
-        ...pet,
-        happiness: 70
-      };
-
-      updatePet();
-      toast("WELCOME HOME, " + pet.name + "! 🐾");
-    });
-
-    petContainer.appendChild(button);
-  });
-}
-
-updatePet();
-
-/* DREAM ROOM */
-
-const roomSettings = {
-  wall: "🌸 ✨ 🦋",
-  furniture: "🪞 🧸 🌷",
-  decor: "💗 💗 💗"
 };
-
-const roomOptions = {
-  wall: ["🌸 ✨ 🦋", "💗 💗 💗", "⭐ 🌙 ⭐", "🦋 🌷 🦋"],
-  furniture: ["🪞 🧸 🌷", "🛏️ 🪑 🪞", "🛋️ 🧸 💐", "🎀 🪑 🕯️"],
-  decor: ["💗 💗 💗", "🌷 🌷 🌷", "🦋 ✨ 🦋", "⭐ 💎 ⭐"]
-};
-
-function renderRoom() {
-  document.getElementById("roomWall").textContent = roomSettings.wall;
-  document.getElementById("roomFurniture").textContent = roomSettings.furniture;
-  document.getElementById("roomDecor").textContent = roomSettings.decor;
-
-  const title = document.getElementById("roomTitle");
-  title.textContent =
-    document.getElementById("roomName").value || "MY PINK PALACE";
-}
-
-function createRoomOptions(type) {
-  const container = document.getElementById(type + "Options");
-  if (!container) return;
-
-  roomOptions[type].forEach(option => {
-    const button = document.createElement("button");
-    button.textContent = option;
-
-    button.addEventListener("click", () => {
-      roomSettings[type] = option;
-      renderRoom();
-    });
-
-    container.appendChild(button);
-  });
-}
-
-["wall", "furniture", "decor"].forEach(createRoomOptions);
-
-document.getElementById("roomName")?.addEventListener("input", renderRoom);
-
-document.getElementById("saveRoom")?.addEventListener("click", () => {
-  localStorage.setItem("nc_room", JSON.stringify({
-    ...roomSettings,
-    name: document.getElementById("roomName").value
-  }));
-
-  toast("ROOM SAVED! 🏠");
-});
-
-const savedRoom = JSON.parse(localStorage.getItem("nc_room") || "null");
-
-if (savedRoom) {
-  Object.assign(roomSettings, savedRoom);
-  document.getElementById("roomName").value = savedRoom.name || "";
-}
-
-renderRoom();
-
-/* =================================
-   PART 3: CAFE + ARCADE + PROFILE
-   + GUESTBOOK + INITIALIZATION
-================================= */
-
-/* CAFE */
-
-const drinks = [
-  { name: "Strawberry Milk", emoji: "🍓", price: 10 },
-  { name: "Pink Bubble Tea", emoji: "🧋", price: 15 },
-  { name: "Iced Coffee", emoji: "🧋", price: 12 },
-  { name: "Sweet Cupcake", emoji: "🧁", price: 10 },
-  { name: "Pink Lemonade", emoji: "🍹", price: 12 },
-  { name: "Heart Cookie", emoji: "🍪", price: 8 }
-];
-
-let selectedDrink = null;
-
-const cafeMenu = document.getElementById("cafeMenu");
-
-if (cafeMenu) {
-  drinks.forEach(drink => {
-    const button = document.createElement("button");
-    button.textContent = drink.emoji + " " + drink.name;
-
-    button.addEventListener("click", () => {
-      selectedDrink = drink;
-
-      document.getElementById("drinkEmoji").textContent = drink.emoji;
-      document.getElementById("drinkName").textContent = drink.name;
-      document.getElementById("drinkMessage").textContent =
-        "Your order is ready to serve! 💗";
-    });
-
-    cafeMenu.appendChild(button);
-  });
-}
-
-document.getElementById("serveDrink")?.addEventListener("click", () => {
-  if (!selectedDrink) {
-    toast("CHOOSE A DRINK FIRST! ☕");
-    return;
-  }
-
-  addCoins(selectedDrink.price);
-  document.getElementById("drinkMessage").textContent =
-    "Order served! Thank you, doll! 💕";
-
-  selectedDrink = null;
-});
-
-/* ARCADE: GUESS THE NUMBER */
-
-let secretNumber = Math.floor(Math.random() * 10) + 1;
-
-document.getElementById("guessButton")?.addEventListener("click", () => {
-  const guess = Number(document.getElementById("guessInput").value);
-  const result = document.getElementById("guessResult");
-
-  if (!Number.isInteger(guess) || guess < 1 || guess > 10) {
-    result.textContent = "ENTER A NUMBER FROM 1 TO 10!";
-    return;
-  }
-
-  if (guess === secretNumber) {
-    result.textContent = "YOU GOT IT! +10 COINS 🎉";
-    addCoins(10);
-    secretNumber = Math.floor(Math.random() * 10) + 1;
-  } else {
-    result.textContent = guess < secretNumber ?
-      "TOO LOW! TRY AGAIN 💗" :
-      "TOO HIGH! TRY AGAIN 💗";
-  }
-});
-
-/* STAR TAP */
-
-document.getElementById("tapCount").textContent = totalTaps;
-
-document.getElementById("tapStar")?.addEventListener("click", () => {
-  totalTaps++;
-
-  document.getElementById("tapCount").textContent = totalTaps;
-
-  if (totalTaps % 10 === 0) {
-    addCoins(5);
-    toast("10 TAPS! +5 COINS ⭐");
-  }
-
-  localStorage.setItem("nc_taps", totalTaps);
-  updateWallet();
-});
-
-/* RANDOM MISSIONS */
-
-const missions = [
-  "Create a brand-new doll look! 🎀",
-  "Give your pet a cuddle! 🐱",
-  "Buy something cute from the boutique! 🛍️",
-  "Serve a drink at the café! ☕",
-  "Tap the star 10 times! ⭐",
-  "Decorate your dream room! 🏠"
-];
-
-document.getElementById("newMission")?.addEventListener("click", () => {
-  document.getElementById("missionText").textContent =
-    missions[Math.floor(Math.random() * missions.length)];
-});
-
-/* PROFILE */
-
-const profileFields = ["username", "aboutMe", "myStatus"];
-
-function loadProfile() {
-  profileFields.forEach(id => {
-    const saved = localStorage.getItem("nc_" + id);
-    const field = document.getElementById(id);
-
-    if (field && saved !== null) field.value = saved;
-  });
-
-  updateProfileName();
-}
-
-function updateProfileName() {
-  const username = document.getElementById("username").value || "YOUR PROFILE";
-  document.getElementById("profileDisplayName").textContent =
-    username.toUpperCase();
-}
-
-document.getElementById("username")?.addEventListener("input", updateProfileName);
-
-document.getElementById("saveProfile")?.addEventListener("click", () => {
-  profileFields.forEach(id => {
-    localStorage.setItem(
-      "nc_" + id,
-      document.getElementById(id).value
-    );
-  });
-
-  updateProfileName();
-
-  document.getElementById("profileMessage").textContent =
-    "PROFILE SAVED SUCCESSFULLY! 💗";
-
-  toast("PROFILE SAVED! 🎀");
-});
-
-loadProfile();
-
-/* GUESTBOOK */
-
-let guestMessages = JSON.parse(
-  localStorage.getItem("nc_guestbook") || "[]"
-);
-
-function renderGuestbook() {
-  const container = document.getElementById("guestMessages");
-  if (!container) return;
-
-  container.innerHTML = "";
-
-  guestMessages.forEach(message => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const name = document.createElement("h2");
-    name.textContent = message.name;
-
-    const text = document.createElement("p");
-    text.textContent = message.text;
-
-    card.append(name, text);
-    container.appendChild(card);
-  });
-}
-
-document.getElementById("signGuestbook")?.addEventListener("click", () => {
-  const name = document.getElementById("guestName").value.trim();
-  const message = document.getElementById("guestMessage").value.trim();
-
-  if (!name || !message) {
-    toast("FILL IN BOTH BOXES! 💌");
-    return;
-  }
-
-  guestMessages.unshift({ name, text: message });
-  guestMessages = guestMessages.slice(0, 100);
-
-  localStorage.setItem("nc_guestbook", JSON.stringify(guestMessages));
-
-  document.getElementById("guestName").value = "";
-  document.getElementById("guestMessage").value = "";
-
-  renderGuestbook();
-  toast("MESSAGE POSTED! 💌");
-});
-
-renderGuestbook();
-
-/* INITIALIZE GAME */
-
-updateWallet();
-showPage("home");
-
-console.log("NOTHING CLUB ♡ IS READY!");
