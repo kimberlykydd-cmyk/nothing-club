@@ -133,6 +133,10 @@ document.getElementById("dailyGift")?.addEventListener("click", () => {
    DOLL STUDIO
 ================================= */
 
+/* =================================
+   DOLL STUDIO
+================================= */
+
 const doll = {
   skin: "honey",
   hair: "long-wave",
@@ -147,9 +151,7 @@ const savedDoll = JSON.parse(
   localStorage.getItem("nc_doll") || "null"
 );
 
-if (savedDoll) {
-  Object.assign(doll, savedDoll);
-}
+if (savedDoll) Object.assign(doll, savedDoll);
 
 function saveDoll() {
   localStorage.setItem("nc_doll", JSON.stringify(doll));
@@ -162,6 +164,43 @@ const dollOptions = {
     { value: "caramel", label: "Caramel 🤎" },
     { value: "deep", label: "Deep 🤎" }
   ],
+  hair: [
+    { value: "long-wave", label: "Long Waves" },
+    { value: "bob", label: "Bob" },
+    { value: "curly", label: "Curly" },
+    { value: "ponytail", label: "Ponytail" }
+  ],
+  hairColor: [
+    { value: "espresso", label: "Espresso" },
+    { value: "chocolate", label: "Chocolate" },
+    { value: "blonde", label: "Blonde" },
+    { value: "copper", label: "Copper" },
+    { value: "pink", label: "Pink" },
+    { value: "purple", label: "Purple" }
+  ],
+  face: [
+    { value: "pink-glam", label: "Pink Glam" },
+    { value: "soft-glam", label: "Soft Glam" },
+    { value: "doll-eyes", label: "Doll Eyes" }
+  ],
+  outfit: [
+    { value: "pink-set", label: "Pink Set" },
+    { value: "glam-dress", label: "Glam Dress" },
+    { value: "denim", label: "Denim Look" },
+    { value: "party", label: "Party Look" }
+  ],
+  accessory: [
+    { value: "bow", label: "Pink Bow 🎀" },
+    { value: "crown", label: "Crown 👑" },
+    { value: "glasses", label: "Glasses 🕶️" },
+    { value: "none", label: "None" }
+  ],
+  shoes: [
+    { value: "platforms", label: "Platforms" },
+    { value: "heels", label: "Heels" },
+    { value: "sneakers", label: "Sneakers" }
+  ]
+};
 
 const dollPalette = {
   skin: {
@@ -170,7 +209,6 @@ const dollPalette = {
     caramel: "#b87950",
     deep: "#75452f"
   },
-
   hair: {
     espresso: "#291713",
     chocolate: "#573323",
@@ -179,7 +217,6 @@ const dollPalette = {
     pink: "#f28dbb",
     purple: "#9565b9"
   },
-
   outfit: {
     "pink-set": "#ff8fbd",
     "glam-dress": "#b77bda",
@@ -196,72 +233,37 @@ function dollSvg() {
   return `
     <svg viewBox="0 0 240 340" width="240" height="340"
          xmlns="http://www.w3.org/2000/svg">
-
-      <!-- Hair behind head -->
       <path d="M62 100 Q45 20 120 20 Q195 20 178 100
                L190 245 Q160 275 150 205
                L90 205 Q80 275 50 245 Z"
             fill="${hair}"/>
-
-      <!-- Neck -->
       <rect x="105" y="185" width="30" height="40"
             rx="12" fill="${skin}"/>
-
-      <!-- Face -->
-      <ellipse cx="120" cy="125" rx="57" ry="72"
-               fill="${skin}"/>
-
-      <!-- Front hair -->
+      <ellipse cx="120" cy="125" rx="57" ry="72" fill="${skin}"/>
       <path d="M63 112 Q55 30 120 32 Q185 30 177 112
                Q155 78 120 83 Q85 78 63 112"
             fill="${hair}"/>
-
-      <!-- Eyes -->
       <ellipse cx="97" cy="130" rx="7" ry="11" fill="#29202b"/>
       <ellipse cx="143" cy="130" rx="7" ry="11" fill="#29202b"/>
-
-      <!-- Eye shine -->
       <circle cx="99" cy="127" r="2.5" fill="white"/>
       <circle cx="145" cy="127" r="2.5" fill="white"/>
-
-      <!-- Blush -->
-      <ellipse cx="82" cy="155" rx="12" ry="6"
-               fill="#ed8e9e" opacity=".6"/>
-      <ellipse cx="158" cy="155" rx="12" ry="6"
-               fill="#ed8e9e" opacity=".6"/>
-
-      <!-- Lips -->
-      <path d="M108 165 Q120 174 132 165 Q120 183 108 165"
-            fill="#d94f79"/>
-
-      <!-- Body -->
-      <path d="M88 208 Q120 190 152 208
-               L174 300 L66 300 Z"
-            fill="${outfit}"/>
-
-      <!-- Arms -->
+      <ellipse cx="82" cy="155" rx="12" ry="6" fill="#ed8e9e" opacity=".6"/>
+      <ellipse cx="158" cy="155" rx="12" ry="6" fill="#ed8e9e" opacity=".6"/>
+      <path d="M108 165 Q120 174 132 165 Q120 183 108 165" fill="#d94f79"/>
+      <path d="M88 208 Q120 190 152 208 L174 300 L66 300 Z" fill="${outfit}"/>
       <path d="M88 215 Q60 235 56 278"
-            stroke="${skin}" stroke-width="19"
-            stroke-linecap="round" fill="none"/>
+            stroke="${skin}" stroke-width="19" stroke-linecap="round" fill="none"/>
       <path d="M152 215 Q180 235 184 278"
-            stroke="${skin}" stroke-width="19"
-            stroke-linecap="round" fill="none"/>
-
-      <!-- Legs -->
+            stroke="${skin}" stroke-width="19" stroke-linecap="round" fill="none"/>
       <path d="M91 294 L88 320 M149 294 L152 320"
-            stroke="${skin}" stroke-width="21"
-            stroke-linecap="round"/>
-
-      <!-- Shoes -->
+            stroke="${skin}" stroke-width="21" stroke-linecap="round"/>
       <path d="M75 320 L100 320 L105 330 L70 330 Z
                M140 320 L165 320 L170 330 L135 330 Z"
             fill="#29202b"/>
-
-      <!-- Accessory -->
       ${doll.accessory === "bow" ?
         '<path d="M95 57 Q65 35 72 65 Q82 78 95 65 Q108 78 118 65 Q125 35 95 57" fill="#ff70b4"/>' : ""}
       ${doll.accessory === "crown" ?
-        '<path d="M77 57 L85 30 L100 48 L120 25 L140 48 L155 30 L163 57 Z" fill="#f4cf55" stroke="#c99b25" stroke-width="3"/>' : ""}
+        '<path d="M77 57 L85 30 L100 48 L120 25 L140 48 L155 30 L163 57 Z" fill="#f4cf55"/>' : ""}
       ${doll.accessory === "glasses" ?
         '<circle cx="97" cy="130" r="14" fill="none" stroke="#29202b" stroke-width="3"/><circle cx="143" cy="130" r="14" fill="none" stroke="#29202b" stroke-width="3"/><path d="M111 130 L129 130" stroke="#29202b" stroke-width="3"/>' : ""}
     </svg>
@@ -273,36 +275,28 @@ function renderDoll() {
   if (avatar) avatar.innerHTML = dollSvg();
 }
 
-/* DOLL OPTION BUTTONS */
-
 function renderDollOptionSelection() {
   Object.keys(dollOptions).forEach(type => {
     let container = document.getElementById(type + "Options");
 
-    // Create skin options if the HTML container is missing
     if (!container && type === "skin") {
       const controls = document.querySelector(".doll-controls");
-
       if (controls) {
         const heading = document.createElement("h3");
         heading.textContent = "SKIN TONE";
-
         container = document.createElement("div");
         container.id = "skinOptions";
         container.className = "options";
-
         controls.prepend(container);
         controls.prepend(heading);
       }
     }
 
     if (!container) return;
-
     container.innerHTML = "";
 
     dollOptions[type].forEach(option => {
       const button = document.createElement("button");
-
       button.textContent = option.label;
 
       if (doll[type] === option.value) {
@@ -311,13 +305,36 @@ function renderDollOptionSelection() {
 
       button.addEventListener("click", () => {
         doll[type] = option.value;
-
         saveDoll();
         renderDoll();
         renderDollOptionSelection();
       });
 
-/* SAVE DOLL LOOKS */
+      container.appendChild(button);
+    });
+  });
+}
+
+const dollNameInput = document.getElementById("dollName");
+
+if (dollNameInput) {
+  dollNameInput.addEventListener("input", () => {
+    const displayName = document.getElementById("dollDisplayName");
+    if (displayName) {
+      displayName.textContent =
+        dollNameInput.value.trim().toUpperCase() || "YOUR DOLL";
+    }
+    localStorage.setItem("nc_dollName", dollNameInput.value);
+  });
+
+  const savedName = localStorage.getItem("nc_dollName") || "";
+  dollNameInput.value = savedName;
+
+  const displayName = document.getElementById("dollDisplayName");
+  if (displayName) {
+    displayName.textContent = savedName.trim().toUpperCase() || "YOUR DOLL";
+  }
+}
 
 function renderSavedLooks() {
   const container = document.getElementById("savedLooks");
@@ -337,7 +354,6 @@ function renderSavedLooks() {
 
     const wearButton = document.createElement("button");
     wearButton.textContent = "WEAR LOOK 💗";
-
     wearButton.addEventListener("click", () => {
       Object.assign(doll, look.doll);
       saveDoll();
@@ -348,7 +364,6 @@ function renderSavedLooks() {
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "DELETE 🗑️";
-
     deleteButton.addEventListener("click", () => {
       savedLooks.splice(index, 1);
       saveGame();
@@ -363,9 +378,7 @@ function renderSavedLooks() {
 function dollSvgForLook(look) {
   const current = { ...doll };
   Object.assign(doll, look.doll);
-
   const svg = dollSvg();
-
   Object.assign(doll, current);
   return svg;
 }
@@ -381,105 +394,24 @@ document.getElementById("saveLook")?.addEventListener("click", () => {
   saveDoll();
   saveGame();
   renderSavedLooks();
-
   toast("YOUR LOOK HAS BEEN SAVED! 💗");
 });
-
-/* SURPRISE ME */
 
 document.getElementById("randomLook")?.addEventListener("click", () => {
   Object.keys(dollOptions).forEach(type => {
     const options = dollOptions[type];
-    const random = options[Math.floor(Math.random() * options.length)];
-
-    doll[type] = random.value;
+    doll[type] = options[Math.floor(Math.random() * options.length)].value;
   });
 
   saveDoll();
   renderDoll();
   renderDollOptionSelection();
-
   toast("NEW LOOK UNLOCKED! ✨");
 });
 
-renderSavedLooks();
-
-      container.appendChild(button);
-    });
-  });
-}
-
-// Doll name
-const dollNameInput = document.getElementById("dollName");
-
-if (dollNameInput) {
-  dollNameInput.addEventListener("input", () => {
-    const displayName = document.getElementById("dollDisplayName");
-
-    if (displayName) {
-      displayName.textContent =
-        dollNameInput.value.trim().toUpperCase() || "YOUR DOLL";
-    }
-
-    localStorage.setItem("nc_dollName", dollNameInput.value);
-  });
-
-  const savedName = localStorage.getItem("nc_dollName") || "";
-  dollNameInput.value = savedName;
-
-  const displayName = document.getElementById("dollDisplayName");
-  if (displayName) {
-    displayName.textContent =
-      savedName.trim().toUpperCase() || "YOUR DOLL";
-  }
-}
-
-// Initial doll display
 renderDoll();
 renderDollOptionSelection();
-
-  hair: [
-    { value: "long-wave", label: "Long Waves" },
-    { value: "bob", label: "Bob" },
-    { value: "curly", label: "Curly" },
-    { value: "ponytail", label: "Ponytail" }
-  ],
-
-  hairColor: [
-    { value: "espresso", label: "Espresso" },
-    { value: "chocolate", label: "Chocolate" },
-    { value: "blonde", label: "Blonde" },
-    { value: "copper", label: "Copper" },
-    { value: "pink", label: "Pink" },
-    { value: "purple", label: "Purple" }
-  ],
-
-  face: [
-    { value: "pink-glam", label: "Pink Glam" },
-    { value: "soft-glam", label: "Soft Glam" },
-    { value: "doll-eyes", label: "Doll Eyes" }
-  ],
-
-  outfit: [
-    { value: "pink-set", label: "Pink Set" },
-    { value: "glam-dress", label: "Glam Dress" },
-    { value: "denim", label: "Denim Look" },
-    { value: "party", label: "Party Look" }
-  ],
-
-  accessory: [
-    { value: "bow", label: "Pink Bow 🎀" },
-    { value: "crown", label: "Crown 👑" },
-    { value: "glasses", label: "Glasses 🕶️" },
-    { value: "none", label: "None" }
-  ],
-
-  shoes: [
-    { value: "platforms", label: "Platforms" },
-    { value: "heels", label: "Heels" },
-    { value: "sneakers", label: "Sneakers" }
-  ]
-};
+renderSavedLooks();
 
 /* =================================
    PART 2: BOUTIQUE + PETS + ROOM
