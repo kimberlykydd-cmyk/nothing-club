@@ -129,49 +129,6 @@ document.getElementById("dailyGift")?.addEventListener("click", () => {
 });
 
 
-<!-- FASHION -->
-<section class="page" id="fashion">
-  <h1>THE DOLL STUDIO 💋</h1>
-  <p>Make a look. Break some hearts.</p>
-
-  <div class="card">
-    <input id="dollName" maxlength="24" placeholder="Name your doll...">
-
-    <div class="doll-preview">
-      <div id="dollAvatar" class="doll-stage"></div>
-      <h2 id="dollDisplayName">YOUR DOLL</h2>
-      <span>THE IT GIRL ✧</span>
-    </div>
-
-    <div class="doll-controls">
-      <h3>HAIR STYLE</h3>
-<div class="options" id="hairOptions"></div>
-
-<h3>HAIR COLOUR 🎀</h3>
-<div class="options" id="hairColorOptions"></div>
-      <div class="options" id="hairOptions"></div>
-
-      <h3>MAKEUP & FACE</h3>
-      <div class="options" id="faceOptions"></div>
-
-      <h3>OUTFITS</h3>
-      <div class="options" id="outfitOptions"></div>
-
-      <h3>ACCESSORIES</h3>
-      <div class="options" id="accessoryOptions"></div>
-
-      <h3>SHOES</h3>
-      <div class="options" id="shoesOptions"></div>
-    </div>
-
-    <button id="saveLook">SAVE MY LOOK ♡</button>
-    <button id="randomLook">SURPRISE ME 🎲</button>
-
-    <h2>MY SAVED LOOKS</h2>
-    <div class="grid" id="savedLooks"></div>
-  </div>
-</section>
-
 /* =================================
    PART 2: BOUTIQUE + PETS + ROOM
 ================================= */
