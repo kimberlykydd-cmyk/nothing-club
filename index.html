@@ -4,827 +4,399 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nothing Club ♡</title>
+<title>Nothing Club ♡ Doll World</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
 <style>
-:root {
---pink:#f8a8d4;
---purple:#b9a5f5;
---blue:#a9dff5;
---ink:#675475;
---panel:#ffffffdf;
+:root{
+ --pink:#ff75bd;--hot:#f044a0;--purple:#a58aff;
+ --blue:#a9ddff;--yellow:#ffe89a;--ink:#63446d;
+ --white:#fffaff;--shadow:#d9b3dc;
 }
 *{box-sizing:border-box}
 body{
-margin:0;
-font-family:Nunito,sans-serif;
-color:var(--ink);
-background:
-radial-gradient(ellipse at 5% 5%,#ffe1f2,transparent 35%),
-radial-gradient(ellipse at 95% 15%,#d9f3ff,transparent 38%),
-linear-gradient(140deg,#fff6fc,#f3f1ff,#effaff);
-min-height:100vh;
+ margin:0;font-family:Nunito,sans-serif;color:var(--ink);
+ background:
+ radial-gradient(circle at 10% 10%,#ffd9ee,transparent 32%),
+ radial-gradient(circle at 90% 20%,#d7eaff,transparent 32%),
+ linear-gradient(145deg,#fff3fa,#f0eaff,#eaf8ff);
+ min-height:100vh;
 }
 button,input,textarea{font:inherit}
 button{
-cursor:pointer;
-border:1px solid white;
-border-radius:15px;
-padding:11px 15px;
-color:var(--ink);
-font-weight:900;
-background:linear-gradient(135deg,#ffe1f2,#e9ddff,#d9f4ff);
-box-shadow:0 4px 0 #d9c5e7;
-transition:.2s;
-margin:3px;
+ border:2px solid white;border-radius:16px;padding:11px 15px;
+ background:linear-gradient(135deg,#ffb8df,#d8c5ff,#bceaff);
+ color:#684b76;font-weight:900;cursor:pointer;
+ box-shadow:0 4px 0 #d4b6df;transition:.18s;margin:3px;
 }
-button:hover{transform:translateY(-2px)}
-button:active{transform:translateY(2px)}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:hover{transform:translateY(-2px);filter:saturate(1.15)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #d4b6df}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 header{
-position:sticky;
-top:0;
-z-index:20;
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:12px 5%;
-background:#ffffffed;
-backdrop-filter:blur(15px);
-border-bottom:2px solid white;
+ position:sticky;top:0;z-index:20;background:#fffaf0eF;
+ backdrop-filter:blur(14px);padding:12px 5%;
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:2px solid white;
 }
 .logo{
-font-size:25px;
-font-weight:1000;
-background:linear-gradient(90deg,#ed70b8,#9c83e8,#59b9d9);
-color:transparent;
-background-clip:text;
+ font-size:25px;font-weight:1000;letter-spacing:-1px;
+ background:linear-gradient(90deg,#f044a0,#9774ed,#52bde5);
+ color:transparent;background-clip:text;
 }
 .wallet{
-border:1px solid white;
-border-radius:30px;
-background:#fff0f8;
-padding:9px 15px;
-font-weight:1000;
+ background:#fff0f8;border:2px solid white;padding:9px 15px;
+ border-radius:25px;font-weight:1000;
 }
 nav{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:8px;
-padding:12px;
-background:#ffffffa8;
-border-bottom:1px solid white;
+ display:flex;justify-content:center;flex-wrap:wrap;gap:6px;
+ padding:10px;background:#ffffffb9;border-bottom:1px solid white;
 }
-nav button{font-size:12px;padding:10px 13px}
-nav button.selected{background:#e8dfff}
-main{max-width:1100px;margin:auto;padding:25px 18px 60px}
+nav button{font-size:11px;padding:9px 11px}
+nav button.selected{background:#f5b8df;box-shadow:0 3px 0 #d68cbd}
+main{max-width:1100px;margin:auto;padding:22px 16px 60px}
 .page{display:none;animation:appear .3s ease}
 .page.active{display:block}
-@keyframes appear{
-from{opacity:0;transform:translateY(8px)}
-to{opacity:1;transform:translateY(0)}
-}
-h1{
-font-size:clamp(32px,7vw,52px);
-line-height:1.08;
-letter-spacing:-2px;
-margin:12px 0;
-}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.1;margin:10px 0;letter-spacing:-2px}
 h2{letter-spacing:-.7px}
-p{line-height:1.55}
+p{line-height:1.5}
 .hero{
-text-align:center;
-padding:45px 20px;
-border:2px solid white;
-border-radius:30px;
-background:linear-gradient(135deg,#ffdfef,#e9ddff,#d8f4ff);
-box-shadow:0 12px 30px #c6a5df44;
+ text-align:center;padding:38px 18px;border:3px solid white;
+ border-radius:30px;background:linear-gradient(135deg,#ffc8e6,#e3d5ff,#c9efff);
+ box-shadow:0 12px 28px #bc91d944;
 }
 .hero h1{
-background:linear-gradient(90deg,#e96cb3,#9678dc,#55b5d6);
-color:transparent;
-background-clip:text;
+ background:linear-gradient(90deg,#ef4fa5,#9774ed,#52bde5);
+ color:transparent;background-clip:text;
 }
-.hero-art{
-font-size:75px;
-margin:15px;
-animation:float 3s ease-in-out infinite;
-}
-@keyframes float{
-50%{transform:translateY(-9px) rotate(4deg)}
-}
+.hero-art{font-size:76px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(5deg)}}
 .card{
-background:var(--panel);
-border:2px solid white;
-border-radius:23px;
-padding:21px;
-margin:16px 0;
-box-shadow:0 8px 25px #c5a8d21a;
+ background:#ffffffdc;border:2px solid white;border-radius:23px;
+ padding:20px;margin:15px 0;box-shadow:0 8px 24px #c5a4d51b;
 }
 .preview{
-text-align:center;
-padding:24px;
-border:2px solid white;
-border-radius:23px;
-background:radial-gradient(circle,#fff,#fbe6f7,#e8eaff);
+ text-align:center;padding:18px;border:2px solid white;
+ border-radius:22px;background:radial-gradient(circle,#fff,#ffe2f2,#e6e1ff);
 }
-.avatar{font-size:52px;line-height:1.45;min-height:175px}
-.big{font-size:65px}
+.doll{
+ min-height:210px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ font-size:48px;line-height:1.25;
+ filter:drop-shadow(0 5px 3px #b68bc344);
+}
+.doll .head{font-size:76px}
+.doll .outfit{font-size:60px}
+.doll .shoes{font-size:42px}
 .tag{
-display:inline-block;
-background:#f8e8f6;
-border:1px solid white;
-border-radius:20px;
-padding:5px 11px;
-font-size:11px;
-font-weight:1000;
+ display:inline-block;background:#ffe8f6;border:1px solid white;
+ border-radius:20px;padding:5px 11px;font-size:11px;font-weight:1000;
 }
 input,textarea{
-width:100%;
-padding:13px;
-margin:7px 0;
-border:2px solid #f0e1f2;
-border-radius:14px;
-background:#fffaff;
-color:var(--ink);
-outline:none;
+ width:100%;padding:12px;margin:7px 0;border:2px solid #f1d9ed;
+ border-radius:14px;background:#fffaff;color:var(--ink);outline:none;
 }
-textarea{min-height:90px;resize:vertical}
-input:focus,textarea:focus{border-color:#d5b3e8}
-.options{
-display:flex;
-flex-wrap:wrap;
-gap:9px;
-margin:12px 0;
-}
-.options button{font-size:25px;padding:9px 13px}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-gap:13px;
-}
+textarea{min-height:85px;resize:vertical}
+input:focus,textarea:focus{border-color:#e69bcf}
+.options{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.options button{font-size:21px;padding:9px 12px}
+.options button.selected{background:#ffb9df;outline:2px solid #ed83c1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .item{
-text-align:center;
-padding:15px;
-border:1px solid white;
-border-radius:19px;
-background:linear-gradient(145deg,#fff,#fff3fa);
-box-shadow:0 5px 16px #d8b9dd22;
+ text-align:center;padding:14px;border:2px solid white;border-radius:19px;
+ background:linear-gradient(145deg,#fff,#fff0f8);box-shadow:0 5px 14px #d8b9dd22;
 }
-.item .emoji{font-size:43px;margin:7px}
+.item .emoji{font-size:43px;margin:6px}
 .item p{margin:5px 0}
-.item button{width:100%;margin-top:8px}
+.item button{width:100%;margin-top:7px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar{height:12px;background:#eee0f2;border-radius:20px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#f5a8d1,#b8a4f5,#9ddaf2);transition:.3s}
 .muted{color:#a18eaa}
-.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.row>*{flex:1}
-.spread{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-}
-.bar{
-height:12px;
-background:#eee2f2;
-border-radius:20px;
-overflow:hidden;
-}
-.bar span{
-display:block;
-height:100%;
-background:linear-gradient(90deg,#f5a8d1,#b8a4f5,#9ddaf2);
-border-radius:20px;
-}
 .small{font-size:12px}
 .center{text-align:center}
-.divider{height:1px;background:#f0e5f2;margin:16px 0}
-.mission{
-padding:12px;
-background:#fff8fd;
-border-radius:15px;
-margin:8px 0;
-}
+.divider{height:1px;background:#f0e5f2;margin:17px 0}
 .room{
-min-height:260px;
-border:3px solid white;
-border-radius:22px;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-text-align:center;
-gap:12px;
-background:linear-gradient(#e4f3ff,#f8e4f4);
-overflow:hidden;
+ min-height:280px;border:3px solid white;border-radius:24px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;gap:13px;background:linear-gradient(#fbd8ec,#e5ddff,#d5efff);
+ overflow:hidden;padding:20px;
 }
-.room .furniture{font-size:38px;letter-spacing:10px}
+.room .furniture{font-size:40px;letter-spacing:7px}
 .room .floor{font-size:28px}
 .pet-face{font-size:95px;text-align:center}
-footer{
-text-align:center;
-padding:30px;
-color:#a28fa8;
-font-size:12px;
+.spin{
+ width:120px;height:120px;border-radius:50%;margin:16px auto;
+ display:grid;place-items:center;font-size:42px;
+ border:5px solid white;outline:3px solid #f7a8d4;
+ background:conic-gradient(#ffd0e8 0 25%,#ded1ff 25% 50%,#bcecff 50% 75%,#fff0b0 75%);
+ box-shadow:0 6px 0 #d9b8df;
+ transition:transform 1.2s cubic-bezier(.2,.85,.25,1);
 }
+.photo{
+ max-width:360px;margin:15px auto;padding:24px;text-align:center;
+ border:4px solid white;border-radius:24px;
+ background:linear-gradient(145deg,#ffb8df,#dfd0ff,#c5edff);
+ box-shadow:0 8px 20px #ba9bcf55;
+}
+.photo .doll{min-height:170px}
+.message{padding:14px;background:#fff4fa;border:1px solid white;border-radius:16px;margin:10px 0}
 .toast{
-position:fixed;
-bottom:22px;
-left:50%;
-transform:translate(-50%,100px);
-background:white;
-color:var(--ink);
-padding:14px 22px;
-border:2px solid #f4d8ed;
-border-radius:30px;
-box-shadow:0 9px 28px #bca1d522;
-z-index:100;
-font-weight:900;
-transition:.3s;
-max-width:90%;
-text-align:center;
+ position:fixed;bottom:20px;left:50%;transform:translate(-50%,100px);
+ background:white;border:2px solid #f4c3e3;border-radius:30px;
+ padding:13px 21px;box-shadow:0 8px 25px #bca1d522;
+ z-index:100;font-weight:900;transition:.3s;text-align:center;
+ max-width:90%;
 }
 .toast.show{transform:translate(-50%,0)}
+footer{text-align:center;padding:28px;color:#a28fa8;font-size:12px}
 @media(max-width:600px){
-header{padding:10px 13px}
-.logo{font-size:21px}
-nav{gap:5px;padding:8px 4px}
-nav button{font-size:10px;padding:9px 8px;margin:1px}
-main{padding:15px 10px 45px}
-.card{padding:16px}
-.hero{padding:32px 14px}
+ header{padding:10px 12px}.logo{font-size:20px}
+ nav{gap:4px;padding:8px 3px}nav button{font-size:10px;padding:8px 7px}
+ main{padding:13px 10px 40px}.card{padding:15px}.hero{padding:28px 12px}
+}
+@media print{
+ body *{visibility:hidden}
+ #photoCard,#photoCard *{visibility:visible}
+ #photoCard{position:absolute;left:0;top:0;width:100%;max-width:100%}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">nothing club. ♡</div>
-<div class="wallet">🪙 <span id="coins">100</span></div>
+ <div class="logo">NOTHING CLUB. ♡</div>
+ <div class="wallet">🪙 <span id="coins">100</span></div>
 </header>
 
 <nav id="navigation">
-<button data-page="home" class="selected">♡ HOME</button>
-<button data-page="avatar">🎀 FASHION</button>
-<button data-page="shop">🛍️ SHOP</button>
-<button data-page="pets">🐱 PETS</button>
-<button data-page="room">🏡 ROOM</button>
-<button data-page="cafe">☕ CAFÉ</button>
-<button data-page="arcade">🎮 ARCADE</button>
-<button data-page="photo">📸 PHOTO</button>
-<button data-page="profile">👤 PROFILE</button>
-<button data-page="guestbook">💌 GUESTBOOK</button>
+ <button class="selected" data-page="home">♡ HOME</button>
+ <button data-page="avatar">💋 DOLLS</button>
+ <button data-page="shop">🛍️ BOUTIQUE</button>
+ <button data-page="pets">🐱 PETS</button>
+ <button data-page="room">🏡 MY ROOM</button>
+ <button data-page="cafe">🧋 CAFÉ</button>
+ <button data-page="arcade">🎮 ARCADE</button>
+ <button data-page="photo">📸 PHOTO</button>
+ <button data-page="profile">💗 PROFILE</button>
+ <button data-page="guestbook">💌 LOVE NOTES</button>
 </nav>
 
 <main>
-
 <section class="page active" id="home">
-<div class="hero">
-<p>✧ YOUR LITTLE CORNER OF THE INTERNET ✧</p>
-<div class="hero-art">💿</div>
-<h1>Welcome to<br>Nothing Club!</h1>
-<p>A dreamy little universe of fashion, friendship, games and magic.</p>
-<button data-go="avatar">CREATE YOUR AVATAR ♡</button>
-<button data-go="room">EXPLORE MY WORLD</button>
-</div>
-<div class="card">
-<h2>Today's reminder ✨</h2>
-<p id="quote">You deserve a little sparkle today!</p>
-<button id="newQuote">Another reminder</button>
-</div>
-<div class="card">
-<h2>🌷 Your daily life</h2>
-<div class="spread"><span>Daily progress</span><b id="taskCount">0/3</b></div>
-<div class="bar"><span id="taskBar" style="width:0%"></span></div>
-<div id="homeTasks"></div>
-<button data-go="arcade">GO ON AN ADVENTURE ♡</button>
-</div>
-<div class="card">
-<h2>♡ Explore your universe</h2>
-<div class="grid">
-<div class="item"><div class="emoji">🎀</div><b>Fashion</b><button data-go="avatar">Explore</button></div>
-<div class="item"><div class="emoji">🐱</div><b>Pet Paradise</b><button data-go="pets">Explore</button></div>
-<div class="item"><div class="emoji">🏡</div><b>My Room</b><button data-go="room">Explore</button></div>
-<div class="item"><div class="emoji">☕</div><b>Club Café</b><button data-go="cafe">Explore</button></div>
-</div>
-</div>
+ <div class="hero">
+  <p>✧ THE INTERNET'S CUTEST LITTLE CLUB ✧</p>
+  <div class="hero-art">💋🎀💿</div>
+  <h1>Welcome to<br>Nothing Club!</h1>
+  <p>Big doll energy. Tiny cute details. Your world, your rules.</p>
+  <button data-go="avatar">CREATE YOUR DOLL 💗</button>
+  <button data-go="room">ENTER MY WORLD ✨</button>
+ </div>
+
+ <div class="card center">
+  <h2>🎡 Daily Lucky Wheel</h2>
+  <p class="muted small">Spin once a day for 10–30 bonus coins!</p>
+  <div class="spin" id="spinWheel">🎡</div>
+  <button id="spinButton">SPIN MY WHEEL ✨</button>
+  <p id="spinStatus" class="small muted">Your lucky day starts here!</p>
+ </div>
+
+ <div class="card">
+  <h2>💌 A little reminder</h2>
+  <p id="quote">You're a whole masterpiece, babe. ♡</p>
+  <button id="newQuote">NEW QUOTE ✨</button>
+ </div>
+
+ <div class="card">
+  <div class="spread"><h2>🌸 Daily missions</h2><b id="taskCount">0/3</b></div>
+  <div class="bar"><span id="taskBar" style="width:0%"></span></div>
+  <div id="homeTasks"></div>
+ </div>
+
+ <div class="card">
+  <h2>♡ Your universe</h2>
+  <div class="grid">
+   <div class="item"><div class="emoji">💋</div><b>Fashion</b><button data-go="avatar">PLAY</button></div>
+   <div class="item"><div class="emoji">🐱</div><b>Pet Paradise</b><button data-go="pets">PLAY</button></div>
+   <div class="item"><div class="emoji">🏡</div><b>Dream Room</b><button data-go="room">PLAY</button></div>
+   <div class="item"><div class="emoji">🧋</div><b>Club Café</b><button data-go="cafe">PLAY</button></div>
+  </div>
+ </div>
 </section>
 
 <section class="page" id="avatar">
-<h1>Fashion Studio 🎀</h1>
-<p>Dress up, experiment and create your signature look.</p>
-<div class="card">
-<input id="charname" maxlength="24" placeholder="Character name">
-<div class="preview">
-<div class="avatar" id="character"></div>
-<h2 id="avatarname">My Dream Girl</h2>
-<span class="tag">FASHION ICON</span>
-</div>
-<h3>Hair</h3><div class="options" id="hair"></div>
-<h3>Face</h3><div class="options" id="face"></div>
-<h3>Outfits</h3><div class="options" id="clothes"></div>
-<h3>Accessories</h3><div class="options" id="accessories"></div>
-<h3>Shoes</h3><div class="options" id="shoes"></div>
-<div class="row">
-<button id="saveLook">SAVE MY LOOK ♡</button>
-<button id="randomLook">RANDOM LOOK 🎲</button>
-</div>
-<div class="divider"></div>
-<h2>My wardrobe</h2>
-<div id="wardrobe" class="grid"></div>
-<h2>Saved outfits</h2>
-<div id="savedLooks" class="grid"></div>
-</div>
+ <h1>Doll Factory 💋</h1>
+ <p>Serving looks is your full-time job, babe.</p>
+ <div class="card">
+  <input id="charname" maxlength="24" placeholder="Name your doll">
+  <div class="preview">
+   <div id="character" class="doll"></div>
+   <h2 id="avatarname">Mimi</h2>
+   <span class="tag">CERTIFIED IT GIRL ♡</span>
+  </div>
+  <h3>Skin tone</h3><div class="options" id="skin"></div>
+  <h3>Hair style</h3><div class="options" id="hairStyle"></div>
+  <h3>Hair colour</h3><div class="options" id="hair"></div>
+  <h3>Face</h3><div class="options" id="face"></div>
+  <h3>Outfit</h3><div class="options" id="clothes"></div>
+  <h3>Accessories</h3><div class="options" id="accessories"></div>
+  <h3>Shoes</h3><div class="options" id="shoes"></div>
+  <h3>Pose</h3><div class="options" id="pose"></div>
+  <div class="row">
+   <button id="saveLook">SAVE MY LOOK ♡</button>
+   <button id="randomLook">SURPRISE ME 🎲</button>
+  </div>
+  <div class="divider"></div>
+  <h2>My wardrobe</h2><div id="wardrobe" class="grid"></div>
+  <h2>Saved looks</h2><div id="savedLooks" class="grid"></div>
+ </div>
 </section>
 
 <section class="page" id="shop">
-<h1>Dreamy Boutique 🛍️</h1>
-<div class="card">
-<div class="spread"><h2>Your wallet</h2><h2>🪙 <span id="shopcoins">100</span></h2></div>
-<button id="dailyGift">🎁 COLLECT DAILY GIFT +25</button>
-</div>
-<div class="card">
-<h2>Shop categories</h2>
-<div class="options" id="shopFilters"></div>
-</div>
-<div class="grid" id="products"></div>
+ <h1>The Doll Boutique 🛍️</h1>
+ <div class="card spread"><h2>My wallet</h2><h2>🪙 <span id="shopcoins">100</span></h2></div>
+ <div class="card">
+  <h2>Free daily gift 🎁</h2>
+  <button id="dailyGift">CLAIM +25 COINS</button>
+ </div>
+ <div class="card"><h2>Shop categories</h2><div class="options" id="shopFilters"></div></div>
+ <div class="grid" id="products"></div>
 </section>
 
 <section class="page" id="pets">
-<h1>Pet Paradise 🐱</h1>
-<p>Your new little best friend is waiting for you.</p>
-<div class="card">
-<div class="preview">
-<div class="pet-face" id="petFace">🐱</div>
-<h2 id="petName">Mochi</h2>
-<span class="tag">YOUR LITTLE COMPANION</span>
-</div>
-<div class="spread"><b>Happiness</b><span id="happinessLabel">70%</span></div>
-<div class="bar"><span id="happinessBar" style="width:70%"></span></div>
-<p class="center muted small" id="petMood">Mochi is feeling happy! ♡</p>
-<div class="row">
-<button id="feedPet">🍓 FEED · 5 COINS</button>
-<button id="playPet">🧶 PLAY · FREE</button>
-</div>
-<button id="petLove">💗 GIVE A CUDDLE</button>
-</div>
-<div class="card">
-<h2>Adopt a friend</h2>
-<div class="grid" id="petChoices"></div>
-</div>
+ <h1>Pet Paradise 🐱</h1>
+ <div class="card">
+  <div class="preview">
+   <div class="pet-face" id="petFace">🐱</div>
+   <h2 id="petName">Mochi</h2><span class="tag">YOUR BABY ♡</span>
+  </div>
+  <div class="spread"><b>Happiness</b><b id="happinessLabel">70%</b></div>
+  <div class="bar"><span id="happinessBar" style="width:70%"></span></div>
+  <p class="center muted" id="petMood">Feeling cute!</p>
+  <div class="row">
+   <button id="feedPet">🍓 FEED · 5 COINS</button>
+   <button id="playPet">🧶 PLAY FREE</button>
+  </div>
+  <button id="petLove">💗 GIVE A CUDDLE</button>
+ </div>
+ <div class="card"><h2>Adopt a bestie</h2><div class="grid" id="petChoices"></div></div>
 </section>
 
 <section class="page" id="room">
-<h1>My Dream Room 🏡</h1>
-<p>A little space that feels like you.</p>
-<div class="card">
-<div class="room" id="roomPreview">
-<div id="roomTop">☁️ ✨ 🌙</div>
-<div class="big">🛏️</div>
-<div class="furniture" id="roomFurniture">🧸 🌷 🪞</div>
-<div class="floor" id="roomFloor">🩷 🩷 🩷</div>
-<b id="roomTitle">My cozy bedroom ♡</b>
-</div>
-<h3>Room name</h3>
-<input id="roomName" maxlength="30" value="My cozy bedroom ♡">
-<h3>Wall themes</h3>
-<div class="options" id="wallChoices"></div>
-<h3>Furniture</h3>
-<div class="options" id="furnitureChoices"></div>
-<h3>Decorations</h3>
-<div class="options" id="decorChoices"></div>
-<button id="saveRoom">SAVE MY ROOM ♡</button>
-</div>
-<div class="card">
-<h2>Room collection</h2>
-<div id="roomInventory" class="grid"></div>
-</div>
+ <h1>My Dream Bedroom 🏡</h1>
+ <div class="card">
+  <div class="room" id="roomPreview">
+   <div id="roomTop">☁️ ✨ 🌙</div>
+   <div class="big" id="roomBed">🛏️</div>
+   <div class="furniture" id="roomFurniture">🧸 🌷 🪞</div>
+   <div class="floor" id="roomFloor">🩷 🤍 🩷</div>
+   <b id="roomTitle">My cozy bedroom ♡</b>
+  </div>
+  <input id="roomName" maxlength="30" placeholder="Name your room">
+  <h3>Wall colours</h3><div class="options" id="wallChoices"></div>
+  <h3>Beds</h3><div class="options" id="furnitureChoices"></div>
+  <h3>Decorations</h3><div class="options" id="decorChoices"></div>
+  <div class="row">
+   <button id="toggleLamp">💡 LAMP ON/OFF</button>
+   <button id="fluffBed">☁️ FLUFF BED</button>
+  </div>
+  <button id="saveRoom">SAVE MY ROOM ♡</button>
+  <div id="roomInventory" class="grid"></div>
+ </div>
 </section>
 
 <section class="page" id="cafe">
-<h1>Club Café ☕</h1>
-<div class="hero">
-<div class="hero-art">🧋</div>
-<h2>Welcome to the little café!</h2>
-<p>Make something delicious and collect your café rewards.</p>
-</div>
-<div class="card">
-<h2>Today's menu</h2>
-<p class="muted">Choose a drink to make.</p>
-<div class="grid" id="menu"></div>
-</div>
-<div class="card center">
-<h2>Your order</h2>
-<div class="big" id="drinkEmoji">🧋</div>
-<h3 id="drinkName">Waiting for an order...</h3>
-<p id="drinkMessage">Pick something yummy from the menu!</p>
-<button id="serveDrink">SERVE ORDER ♡</button>
-</div>
+ <h1>Pretty Please Café 🧋</h1>
+ <div class="hero"><div class="hero-art">🍓🧋🍰</div><h2>Serving looks AND treats!</h2></div>
+ <div class="card">
+  <h2>Today's menu</h2><div class="grid" id="menu"></div>
+  <h3>Choose a topping</h3><div class="options" id="cafeToppings"></div>
+  <p class="small muted">Treats served today: <b id="cafeCount">0</b></p>
+ </div>
+ <div class="card center">
+  <h2>Your order</h2><div class="big" id="drinkEmoji">🧋</div>
+  <h3 id="drinkName">Waiting for an order...</h3>
+  <p id="drinkMessage">Choose something yummy!</p>
+  <button id="serveDrink" disabled>SERVE ORDER ♡</button>
+ </div>
 </section>
 
 <section class="page" id="arcade">
-<h1>Pixel Arcade 🎮</h1>
-<div class="card">
-<h2>🔮 Guess the number</h2>
-<p>I'm thinking of a number between 1 and 10.</p>
-<input id="guess" type="number" min="1" max="10" placeholder="Your guess">
-<button id="guessButton">GUESS!</button>
-<p id="guessResult"></p>
-</div>
-<div class="card center">
-<h2>⭐ Star tapper</h2>
-<h1 id="taps">0</h1>
-<p>Every 10 taps earns you 5 coins.</p>
-<button id="tapStar">TAP THE STAR ⭐</button>
-</div>
-<div class="card">
-<h2>🎲 Random mission</h2>
-<p id="challenge">Ready for a challenge?</p>
-<button id="challengeButton">SURPRISE ME</button>
-</div>
+ <h1>Pixel Princess Arcade 🎮</h1>
+ <div class="card">
+  <h2>🔮 Guess the magic number</h2>
+  <p>Guess between 1 and 10. Win 15 coins!</p>
+  <input id="guess" type="number" min="1" max="10" placeholder="Your guess">
+  <button id="guessButton">GUESS!</button>
+  <button id="newNumber">NEW NUMBER 🎲</button>
+  <p id="guessResult">Ready when you are, doll!</p>
+  <p>Winning streak: <b id="guessStreak">0</b> 🔥</p>
+ </div>
+ <div class="card center">
+  <h2>⭐ Star tapper</h2><h1 id="taps">0</h1>
+  <p>Every 10 taps earns 5 coins!</p>
+  <button id="tapStar">TAP THE STAR ⭐</button>
+ </div>
+ <div class="card">
+  <h2>🎲 Random challenge</h2><p id="challenge">Ready for a challenge?</p>
+  <button id="challengeButton">SURPRISE ME</button>
+ </div>
 </section>
 
 <section class="page" id="photo">
-<h1>Photo Booth 📸</h1>
-<p>Your very own little fashion photoshoot.</p>
-<div class="card center">
-<div id="photoCard" style="max-width:350px;margin:15px auto;padding:25px;text-align:center;border:3px solid white;border-radius:25px;background:linear-gradient(145deg,#ffdfef,#e9ddff,#d9f5ff)">
-<p>✧ NOTHING CLUB PHOTOS ✧</p>
-<div id="photoAvatar" style="font-size:55px;line-height:1.5">🎀<br>🖤<br>🥺<br>👗<br>👢</div>
-<h2 id="photoName">My Dream Girl</h2>
-<span class="tag">CERTIFIED ICON ♡</span>
-<p class="small">nothing club. · 2026</p>
-</div>
-<button id="updatePhoto">UPDATE PHOTO ♡</button>
-<button id="printPhoto">PRINT / SAVE AS PDF</button>
-<p class="muted small">Use your browser's print dialog to save your photo as a PDF.</p>
-</div>
+ <h1>Doll Photo Studio 📸</h1>
+ <div class="card center">
+  <div class="options" id="photoFrames">
+   <button class="selected" data-frame="pink">💗 Pink</button>
+   <button data-frame="purple">💜 Purple</button>
+   <button data-frame="blue">🩵 Ice</button>
+   <button data-frame="star">🌙 Starry</button>
+  </div>
+  <input id="photoCaption" maxlength="45" placeholder="Write your photo caption">
+  <div id="photoCard" class="photo">
+   <p>♡ NOTHING CLUB PHOTOS ♡</p>
+   <div id="photoAvatar" class="doll"></div>
+   <h2 id="photoName">Mimi</h2>
+   <span class="tag">IT GIRL CERTIFIED</span>
+   <p id="captionDisplay">Too glam to give a damn! 💋</p>
+   <p class="small">nothing club. · 2026</p>
+  </div>
+  <button id="updatePhoto">SYNC MY DOLL</button>
+  <button id="printPhoto">PRINT / SAVE PDF 📸</button>
+ </div>
 </section>
 
 <section class="page" id="profile">
-<h1>My Profile 💗</h1>
-<div class="card">
-<div class="preview">
-<div class="big">🌷</div>
-<h2 id="profileName">Internet Angel</h2>
-<span class="tag">CLUB MEMBER</span>
-<p id="profileStatus">♡ Living my little dream ♡</p>
-</div>
-<label>Username</label>
-<input id="username" maxlength="24" placeholder="Your username">
-<label>About me</label>
-<textarea id="bio" maxlength="250" placeholder="Tell us about yourself..."></textarea>
-<label>My status</label>
-<input id="status" maxlength="60" placeholder="What are you up to?">
-<button id="saveProfile">SAVE PROFILE ♡</button>
-<p id="profileMessage"></p>
-<div class="divider"></div>
-<h2>My club statistics</h2>
-<div class="grid">
-<div class="item"><div class="emoji">🪙</div><b id="statCoins">100</b><p>Coins</p></div>
-<div class="item"><div class="emoji">🎀</div><b id="statLooks">0</b><p>Saved looks</p></div>
-<div class="item"><div class="emoji">🛍️</div><b id="statItems">1</b><p>Owned items</p></div>
-<div class="item"><div class="emoji">⭐</div><b id="statTaps">0</b><p>Star taps</p></div>
-</div>
-</div>
+ <h1>My Doll Profile 💗</h1>
+ <div class="card">
+  <div class="preview"><div class="big">💋</div><h2 id="profileName">Internet Angel</h2><span class="tag">CLUB MEMBER</span><p id="profileStatus">Living my doll life ♡</p></div>
+  <label>Username</label><input id="username" maxlength="24">
+  <label>About me</label><textarea id="bio" maxlength="250"></textarea>
+  <label>Status</label><input id="status" maxlength="60">
+  <button id="saveProfile">SAVE PROFILE ♡</button><p id="profileMessage"></p>
+  <div class="divider"></div><h2>My stats</h2>
+  <div class="grid">
+   <div class="item">🪙<b id="statCoins">100</b><p>Coins</p></div>
+   <div class="item">🎀<b id="statLooks">0</b><p>Saved looks</p></div>
+   <div class="item">🛍️<b id="statItems">1</b><p>Items</p></div>
+   <div class="item">⭐<b id="statTaps">0</b><p>Star taps</p></div>
+  </div>
+ </div>
 </section>
 
 <section class="page" id="guestbook">
-<h1>Guestbook 💌</h1>
-<div class="card">
-<h2>Leave a little love!</h2>
-<input id="guestName" maxlength="30" placeholder="Your name">
-<textarea id="guestMessage" maxlength="300" placeholder="Write something sweet..."></textarea>
-<button id="signGuestbook">SIGN GUESTBOOK ♡</button>
-</div>
-<div id="messages"></div>
+ <h1>Love Notes 💌</h1>
+ <div class="card">
+  <h2>Leave a little sparkle!</h2>
+  <input id="guestName" maxlength="30" placeholder="Your name">
+  <textarea id="guestMessage" maxlength="300" placeholder="Write something sweet..."></textarea>
+  <button id="signGuestbook">SIGN THE GUESTBOOK ♡</button>
+ </div>
+ <div id="messages"></div>
 </section>
-
 </main>
 
-<footer>
-✧ NOTHING CLUB ♡ ✧<br>
-YOUR DREAMY CORNER OF THE INTERNET<br>
-MADE WITH LOVE · 2026
-</footer>
-
+<footer>♡ NOTHING CLUB ♡<br>TOO GLAM TO BE ORDINARY · MADE WITH LOVE</footer>
 <div class="toast" id="toast"></div>
 
-<script>
-"use strict";
-
-const defaults={
-coins:100,
-look:{
-hair:"🖤",face:"🥺",clothes:"👗",
-accessories:"🎀",shoes:"👢"
-},
-charname:"My Dream Girl",
-savedLooks:[],
-owned:["Cute Bow"],
-giftDate:"",
-tasksDate:"",
-tasks:[],
-taps:0,
-pet:{emoji:"🐱",name:"Mochi",happiness:70},
-room:{
-name:"My cozy bedroom ♡",
-wall:"🌸",bed:"🛏️",decor:"🧸"
-},
-roomOwned:["🛏️","🌸","🧸"],
-username:"",
-bio:"",
-status:"♡ Living my little dream ♡",
-entries:[],
-dailyDrinks:0
-};
-
-function load(){
-try{
-const s=JSON.parse(localStorage.getItem("nothingClubSave")||"{}");
-return {
-...defaults,...s,
-look:{...defaults.look,...s.look},
-pet:{...defaults.pet,...s.pet},
-room:{...defaults.room,...s.room}
-};
-}catch(e){
-return JSON.parse(JSON.stringify(defaults));
-}
-}
-
-let state=load();
-let activeFilter="All";
-let secretNumber=rand(1,10);
-let taps=Number(state.taps)||0;
-let pendingDrink=null;
-
-function persist(){
-try{
-localStorage.setItem("nothingClubSave",JSON.stringify(state));
-}catch(e){
-toast("Storage is full. Some progress may not save!");
-}
-}
-
-function rand(a,b){
-return Math.floor(Math.random()*(b-a+1))+a;
-}
-
-function esc(v){
-return String(v).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-function toast(msg){
-const el=document.getElementById("toast");
-el.textContent=msg;
-el.classList.add("show");
-clearTimeout(toast.timer);
-toast.timer=setTimeout(()=>el.classList.remove("show"),2400);
-}
-
-function coins(n){
-state.coins=Math.max(0,state.coins+n);
-persist();
-updateCoins();
-}
-
-function updateCoins(){
-document.getElementById("coins").textContent=state.coins;
-document.getElementById("shopcoins").textContent=state.coins;
-document.getElementById("statCoins").textContent=state.coins;
-document.getElementById("statLooks").textContent=state.savedLooks.length;
-document.getElementById("statItems").textContent=state.owned.length;
-document.getElementById("statTaps").textContent=taps;
-}
-
-/* NAVIGATION */
-
-function showPage(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.querySelectorAll("[data-page]").forEach(b=>b.classList.remove("selected"));
-
-document.getElementById(id)?.classList.add("active");
-document.querySelector(`[data-page="${id}"]`)?.classList.add("selected");
-
-if(id==="shop")renderShop();
-if(id==="avatar")renderFashion();
-if(id==="pets")renderPet();
-if(id==="room")renderRoom();
-if(id==="profile")renderProfile();
-if(id==="guestbook")renderMessages();
-
-window.scrollTo({top:0,behavior:"smooth"});
-}
-
-document.getElementById("navigation").addEventListener("click",e=>{
-const b=e.target.closest("[data-page]");
-if(b)showPage(b.dataset.page);
-});
-
-document.addEventListener("click",e=>{
-const b=e.target.closest("[data-go]");
-if(b)showPage(b.dataset.go);
-});
-
-/* FASHION */
-
-const choices={
-hair:["🖤","🤎","💛","🩷","💜","🩵","🤍","❤️","🧡","🩶","👩🏻","👩🏽","👩🏾","👩🏿"],
-face:["🥺","😊","😽","🥰","😴","😎","🤩","😇","😻"],
-clothes:["👗","👚","👘","🥻","🧥","🎽","👕","👖","🩱","👛"],
-accessories:["🎀","👑","🌸","🦋","💎","🎧","✨","🌷","🕶️","🪄"],
-shoes:["👢","👟","👠","🥿","👡","👞","🩰"]
-};
-
-function avatarHTML(l){
-return [l.accessories,l.hair,l.face,l.clothes,l.shoes].map(esc).join("<br>");
-}
-
-function renderFashion(){
-document.getElementById("charname").value=state.charname;
-document.getElementById("avatarname").textContent=state.charname||"My Dream Girl";
-document.getElementById("character").innerHTML=avatarHTML(state.look);
-
-Object.entries(choices).forEach(([category,items])=>{
-document.getElementById(category).innerHTML=items.map(item=>
-`<button data-choice="${category}" data-value="${item}">${item}</button>`
-).join("");
-});
-
-renderWardrobe();
-renderSavedLooks();
-}
-
-document.getElementById("avatar").addEventListener("click",e=>{
-const b=e.target.closest("[data-choice]");
-if(!b)return;
-state.look[b.dataset.choice]=b.dataset.value;
-persist();
-renderFashion();
-});
-
-document.getElementById("charname").addEventListener("input",e=>{
-state.charname=e.target.value;
-document.getElementById("avatarname").textContent=state.charname||"My Dream Girl";
-persist();
-});
-
-document.getElementById("saveLook").onclick=()=>{
-state.savedLooks.push({name:state.charname||"My character",...state.look});
-persist();
-renderSavedLooks();
-updateCoins();
-toast("Your look has been saved! ♡");
-};
-
-document.getElementById("randomLook").onclick=()=>{
-Object.keys(choices).forEach(k=>{
-state.look[k]=choices[k][rand(0,choices[k].length-1)];
-});
-persist();
-renderFashion();
-toast("New look unlocked! 🎀");
-};
-
-function renderSavedLooks(){
-document.getElementById("savedLooks").innerHTML=
-state.savedLooks.map((s,i)=>`
-<div class="item">
-<div class="emoji">${avatarHTML(s)}</div>
-<b>${esc(s.name)}</b>
-<button data-wear="${i}">WEAR LOOK</button>
-<button data-delete-look="${i}">DELETE</button>
-</div>
-`).join("")||"<p class='muted'>No saved looks yet. Make one! ♡</p>";
-}
-
-function renderWardrobe(){
-document.getElementById("wardrobe").innerHTML=
-CATALOG.filter(p=>state.owned.includes(p.name)).map(p=>`
-<div class="item">
-<div class="emoji">${p.emoji}</div>
-<b>${esc(p.name)}</b>
-<button data-equip="${esc(p.name)}">EQUIP</button>
-</div>
-`).join("")||"<p>No items yet!</p>";
-}
-
-document.getElementById("savedLooks").onclick=e=>{
-const w=e.target.closest("[data-wear]");
-const d=e.target.closest("[data-delete-look]");
-
-if(w){
-const s=state.savedLooks[Number(w.dataset.wear)];
-if(!s)return;
-state.look={
-hair:s.hair,face:s.face,clothes:s.clothes,
-accessories:s.accessories,shoes:s.shoes
-};
-state.charname=s.name;
-persist();
-renderFashion();
-toast("Outfit equipped! ♡");
-}
-
-if(d){
-state.savedLooks.splice(Number(d.dataset.deleteLook),1);
-persist();
-renderSavedLooks();
-updateCoins();
-}
-};
-
-document.getElementById("wardrobe").onclick=e=>{
-const b=e.target.closest("[data-equip]");
-if(!b)return;
-const p=CATALOG.find(p=>p.name===b.dataset.equip);
-if(!p)return;
-state.look[p.slot]=p.emoji;
-persist();
-renderFashion();
-toast("Item equipped! ✨");
-};
-
-/* SHOP */
-
-const CATALOG=[
-{name:"Cute Bow",emoji:"🎀",price:0,category:"Accessories",slot:"accessories"},
-{name:"Pink Princess",emoji:"👑",price:30,category:"Accessories",slot:"accessories"},
-{name:"Dreamy Dress",emoji:"👗",price:45,category:"Clothes",slot:"clothes"},
-{name:"Starry Shoes",emoji:"👟",price:25,category:"Shoes",slot:"shoes"},
-{name:"Flower Crown",emoji:"🌸",price:20,category:"Accessories",slot:"accessories"},
-{name:"Fairy Wand",emoji:"🪄",price:35,category:"Accessories",slot:"accessories"},
-{name:"Heart Glasses",emoji:"🕶️",price:20,category:"Accessories",slot:"accessories"},
-{name:"Magic Wings",emoji:"🦋",price:40,category:"Accessories",slot:"accessories"},
-{name:"Crystal Star",emoji:"⭐",price:20,category:"Accessories",slot:"accessories"},
-{name:"Angel Halo",emoji:"😇",price:30,category:"Accessories",slot:"accessories"},
-{name:"Cherry Bag",emoji:"🍒",price:25,category:"Accessories",slot:"accessories"},
-{name:"Moon Necklace",emoji:"🌙",price:35,category:"Accessories",slot:"accessories"},
-{name:"Pink Hair",emoji:"🩷",price:30,category:"Hair",slot:"hair"},
-{name:"Purple Hair",emoji:"💜",price:30,category:"Hair",slot:"hair"},
-{name:"Cozy Sweater",emoji:"🧥",price:35,category:"Clothes",slot:"clothes"},
-{name:"Ballet Shoes",emoji:"🩰",price:30,category:"Shoes",slot:"shoes"}
-];
-
-const filters=["All","Accessories","Clothes","Hair","Shoes"];
-
-document.getElementById("shopFilters").innerHTML=
-filters.map(f=>`<button data-filter="${f}">${f}</button>`).join("");
-
-document.getElementById("shopFilters").onclick=e=>{
-const b=e.target.closest("[data-filter]");
-if(!b)return;
-activeFilter=b.dataset.filter;
-renderShop();
-};
-
-function renderShop(){
-document.getElementById("products").innerHTML=
-CATALOG.filter(p=>activeFilter==="All"||p.category===activeFilter).map(p=>{
-const owned=state.owned.includes(p.name);
-return `
-<div class="item">
-<div class="emoji">${p.emoji}</div>
-<b>${esc(p.name)}</b>
-<p>🪙 ${p.price||"FREE"}</p>
-<button data-buy="${esc(p.name)}" ${owned?"disabled":""}>
-${owned?"OWNED ✓":"BUY ITEM"}
-</button>
-</div>`;
-}).join("");
-document.querySelectorAll("[data-filter]").forEach(b=>{
-b.classList.toggle("selected",b.dataset.filter===activeFilter);
-});
-}
-
-document.getElementById("products").onclick=e=>{
-const b=e.target.closest("[data-buy]");
-if(!b)return;
-const p=CATALOG.find(p=>p.name===b.dataset.buy);
-if(!p||state.owned.includes(p.name))return;
-if(state.coins<p.price){toast("Not enough coins! Play a game first.");return}
-coins(-p.price);
-state.owned.push(p.name);
-persist();
-renderShop();
-renderWardrobe();
-toast("You bought "+p.name+"! ✨");
-};
-
-document.getElementById("dailyGift").onclick=()=>{
-const today=new Date().toDateString();
-if(state.giftDate===today){
-toast("Your daily gift is already collected! ♡");
-return;
-}
-state.giftDate=today;
-coins(25);
-persist();
-toast("25 coins added to your wallet! 🎁");
-};
-</script>
