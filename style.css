@@ -537,3 +537,129 @@ footer {
     font-size: 36px;
   }
 }
+
+/* =================================
+   NOTHING CLUB - ACTUAL DOLL
+================================= */
+
+.doll-stage {
+  min-height: 330px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 35%, #fff 0, #ffd6ec 55%, #e9c1ff 100%);
+  border: 3px solid white;
+  margin: 15px 0;
+}
+
+.doll-figure {
+  position: relative;
+  width: 180px;
+  height: 285px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 8px 5px #a82b7340);
+}
+
+.doll-hair {
+  z-index: 3;
+  font-size: 75px;
+  height: 66px;
+  margin-bottom: -15px;
+}
+
+.doll-head {
+  width: 78px;
+  height: 85px;
+  border-radius: 48% 48% 45% 45%;
+  background: linear-gradient(135deg, #ffe0c8, #f4b99f);
+  border: 3px solid #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  box-shadow: inset -5px -5px 8px #d98d8d44;
+}
+
+.doll-head span {
+  font-size: 27px;
+}
+
+.doll-neck {
+  width: 22px;
+  height: 18px;
+  background: #f4b99f;
+  margin-top: -2px;
+}
+
+.doll-body {
+  width: 90px;
+  height: 105px;
+  background: linear-gradient(135deg, #ff8cc8, #d84a99);
+  border: 3px solid white;
+  border-radius: 35px 35px 18px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
+  z-index: 2;
+  position: relative;
+}
+
+.doll-arms {
+  position: absolute;
+  top: 145px;
+  font-size: 36px;
+  color: #f0aa9a;
+  width: 145px;
+  text-align: center;
+}
+
+.doll-legs {
+  position: absolute;
+  bottom: 0;
+  font-size: 35px;
+  z-index: 3;
+}
+
+.doll-accessory {
+  position: absolute;
+  right: 5px;
+  top: 90px;
+  font-size: 33px;
+  z-index: 5;
+}
+
+.doll-preview {
+  overflow: hidden;
+}
+
+.doll-figure span {
+  display: inline-block;
+}
+
+#dollAvatar .doll-hair,
+#dollAvatar .doll-accessory {
+  background: transparent;
+}
+
+.doll-option.selected {
+  outline: 3px solid #a50962;
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+.doll-figure .doll-body {
+  transition: background .2s;
+}
+
+@media(max-width:600px) {
+  .doll-stage {
+    min-height: 310px;
+  }
+}
