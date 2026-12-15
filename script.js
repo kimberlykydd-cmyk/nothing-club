@@ -144,7 +144,11 @@ document.getElementById("dailyGift")?.addEventListener("click", () => {
     </div>
 
     <div class="doll-controls">
-      <h3>HAIR</h3>
+      <h3>HAIR STYLE</h3>
+<div class="options" id="hairOptions"></div>
+
+<h3>HAIR COLOUR 🎀</h3>
+<div class="options" id="hairColorOptions"></div>
       <div class="options" id="hairOptions"></div>
 
       <h3>MAKEUP & FACE</h3>
