@@ -213,35 +213,24 @@ function dollSvg() {
   `;
 }
 
-function renderDoll() {
-  const avatar = document.getElementById("dollAvatar");
-  if (!avatar) return;
-  avatar.innerHTML = dollSvg();
-}
 
 function dollSvg() {
   return `
-    <svg
-      viewBox="0 0 1024 1536"
-      width="100%"
-      height="100%"
-      xmlns="http://www.w3.org/2000/svg">
-
-      <image
-  href="/nothing-club/doll-base.png"
-        x="0"
-        y="0"
-        width="1024"
-        height="1536"
-        preserveAspectRatio="xMidYMid meet"/>
-    </svg>
-  `;}
+    <img
+      src="/nothing-club/doll-base.png"
+      alt="Bratz Doll"
+      style="width:100%; max-width:400px; height:auto; display:block; margin:auto;"
+    />
+  `;
+}
 
 function renderDoll() {
   const avatar = document.getElementById("dollAvatar");
   if (!avatar) return;
   avatar.innerHTML = dollSvg();
 }
+
+
 
 /* =================================
    PART 2: BOUTIQUE + PETS + ROOM
