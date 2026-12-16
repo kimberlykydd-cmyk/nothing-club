@@ -228,7 +228,7 @@ function dollSvg() {
       xmlns="http://www.w3.org/2000/svg">
 
       <image
-        href="./doll-base.png"
+  href="/nothing-club/doll-base.png"
         x="0"
         y="0"
         width="1024"
