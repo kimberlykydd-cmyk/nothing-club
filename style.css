@@ -520,3 +520,88 @@ footer {
   background: linear-gradient(135deg, #fff, #ffe7f2);
   border: 2px dashed #f58ab9;
 }
+
+/* =========================================
+   Y2K GLAM FINISHING TOUCHES 💎
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #ff80b5;
+  color: white;
+}
+
+button {
+  box-shadow: 0 4px 0 #d94e8b55;
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* PINK SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffe5f0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ff9ac5, #e84991);
+  border-radius: 20px;
+  border: 2px solid #ffe5f0;
+}
+
+/* PRETTY INPUTS */
+
+input::placeholder,
+textarea::placeholder {
+  color: #d58aaa;
+  font-weight: 700;
+}
+
+input, textarea {
+  box-shadow: inset 0 2px 5px #e88bb51c;
+}
+
+/* PAGE ANIMATION */
+
+.page.active {
+  animation: pagePop 0.35s ease;
+}
+
+@keyframes pagePop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE DOLL DISPLAY */
+
+@media (max-width: 480px) {
+  .doll-stage svg {
+    width: 210px;
+    height: 300px;
+  }
+
+  .doll-preview {
+    padding: 15px;
+  }
+
+  .options button {
+    font-size: 11px;
+    padding: 9px 12px;
+  }
+}
