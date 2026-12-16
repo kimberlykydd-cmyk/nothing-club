@@ -510,11 +510,6 @@ function dollSvg() {
   `;
 }
 
-
-
-  
-
-
 function renderDoll() {
   const avatar = document.getElementById("dollAvatar");
 
