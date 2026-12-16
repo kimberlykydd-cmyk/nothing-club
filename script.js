@@ -272,7 +272,15 @@ function dollSvg() {
 
 function renderDoll() {
   const avatar = document.getElementById("dollAvatar");
-  if (avatar) avatar.innerHTML = dollSvg();
+
+  if (!avatar) {
+    console.log("Doll container not found!");
+    return;
+  }
+
+  avatar.innerHTML = dollSvg();
+
+  console.log("Doll rendered:", avatar.querySelector("svg"));
 }
 
 function renderDollOptionSelection() {
