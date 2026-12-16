@@ -267,8 +267,8 @@ function dollSvg() {
     Q105 245 115 365
     Q200 390 285 365
     Q295 245 265 230Z"
-    fill="${outfit}"/>
-`;
+    fill="${outfit}"/>  
+    
   <!-- WAIST DETAIL -->
   <path d="M120 330 Q200 350 280 330"
     stroke="#fff0f7" stroke-width="5" fill="none"/>
