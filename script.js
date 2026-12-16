@@ -235,8 +235,7 @@ function dollSvg() {
         height="1536"
         preserveAspectRatio="xMidYMid meet"/>
     </svg>
-  `;
-}
+  `;}
 
 function renderDoll() {
   const avatar = document.getElementById("dollAvatar");
