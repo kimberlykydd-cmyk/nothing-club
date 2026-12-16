@@ -345,7 +345,6 @@ function dollSvg() {
 
   <path d="M120 405 Q200 430 280 405"
     stroke="#ffe0ef" stroke-width="5" fill="none"/>
-<path d="M82 125
 
   <!-- ARMS -->
   <path d="M140 275 Q105 310 110 365"
@@ -360,7 +359,7 @@ function dollSvg() {
   <circle cx="110" cy="370" r="13" fill="${skin}"/>
   <circle cx="290" cy="370" r="13" fill="${skin}"/>
 
-  <!-- NECK -->
+ <!-- NECK -->
   <rect x="177" y="220" width="46" height="65"
     rx="18" fill="url(#skinGradient)"/>
 
