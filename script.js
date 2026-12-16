@@ -202,92 +202,82 @@ const dollOptions = {
   ]
 };
 
-const dollPalette = {
-  skin: {
-    fair: "#f8dfcc",
-    honey: "#d9a477",
-    caramel: "#b87950",
-    deep: "#75452f"
-  },
-  hair: {
-    espresso: "#291713",
-    chocolate: "#573323",
-    blonde: "#e8c46b",
-    copper: "#b75b35",
-    pink: "#f28dbb",
-    purple: "#9565b9"
-  },
-  outfit: {
-    "pink-set": "#ff8fbd",
-    "glam-dress": "#b77bda",
-    denim: "#658ac5",
-    party: "#e84d91"
-  }
-};
-  
-
-
 
 function dollSvg() {
   return `
-    <svg
-      viewBox="0 0 1024 1536"
-      width="100%"
-      height="100%"
-      xmlns="http://www.w3.org/2000/svg">
-
-      <image
-        href="./doll-base.png"
-        x="0"
-        y="0"
-        width="1024"
-        height="1536"
-        preserveAspectRatio="xMidYMid meet"/>
-    </svg>
+    <img
+      src="./doll-base.png"
+      alt="My Bratz-inspired doll"
+      class="doll-artwork"
+    />
   `;
 }
 
 function renderDoll() {
   const avatar = document.getElementById("dollAvatar");
-
-  if (!avatar) {
-    console.log("Doll container not found!");
-    return;
-  }
-
-const parsed = new DOMParser().parseFromString(
-  
-
-function dollSvg() {
-  return `
-    <svg
-      viewBox="0 0 1024 1536"
-      width="100%"
-      height="100%"
-      xmlns="http://www.w3.org/2000/svg">
-
-      <image
-        href="./doll-base.png"
-        x="0"
-        y="0"
-        width="1024"
-        height="1536"
-        preserveAspectRatio="xMidYMid meet"/>
-    </svg>
-  `;
-}
-
-function renderDoll() {
-  const avatar = document.getElementById("dollAvatar");
-
   if (!avatar) return;
-
   avatar.innerHTML = dollSvg();
 }
 
+const dollNameInput = document.getElementById("dollName");
+
+function renderDollOptionSelection() {
+  Object.keys(dollOptions).forEach(type => {
+    const container = document.getElementById(type + "Options");
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    dollOptions[type].forEach(option => {
+      const button = document.createElement("button");
+      button.textContent = option.label;
+
+      if (doll[type] === option.value) {
+        button.classList.add("selected");
+      }
+
+      button.addEventListener("click", () => {
+        doll[type] = option.value;
+        saveDoll();
+        renderDollOptionSelection();
+        renderDoll();
+      });
+
+      container.appendChild(button);
+    });
+  });
+}
+
+function renderSavedLooks() {
+  const container = document.getElementById("savedLooks");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  savedLooks.forEach((look, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const preview = document.createElement("div");
+    preview.innerHTML = dollSvgForLook(look.doll);
+
+    const name = document.createElement("p");
+    name.textContent = look.name;
+
+    const wearButton = document.createElement("button");
+    wearButton.textContent = "WEAR LOOK 💗";
+
+    wearButton.addEventListener("click", () => {
+      Object.assign(doll, look.doll);
+      saveDoll();
+      renderDoll();
+      renderDollOptionSelection();
+      toast("LOOK APPLIED! 💗");
+    });
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "DELETE 🗑️";
+
     deleteButton.addEventListener("click", () => {
       savedLooks.splice(index, 1);
       saveGame();
@@ -300,11 +290,7 @@ function renderDoll() {
 }
 
 function dollSvgForLook(look) {
-  const current = { ...doll };
-  Object.assign(doll, look.doll);
-  const svg = dollSvg();
-  Object.assign(doll, current);
-  return svg;
+  return dollSvg();
 }
 
 document.getElementById("saveLook")?.addEventListener("click", () => {
@@ -336,6 +322,7 @@ document.getElementById("randomLook")?.addEventListener("click", () => {
 renderDoll();
 renderDollOptionSelection();
 renderSavedLooks();
+
 
 /* =================================
    PART 2: BOUTIQUE + PETS + ROOM
