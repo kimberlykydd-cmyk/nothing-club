@@ -351,3 +351,15 @@
     transition: none;
   }
 }
+
+/* =================================
+   PAGE NAVIGATION FIX
+================================= */
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
