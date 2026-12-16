@@ -278,7 +278,9 @@ function renderDoll() {
     return;
   }
 
-  avatar.innerHTML = dollSvg();
+avatar.replaceChildren(
+  new DOMParser().parseFromString(dollSvg(), "image/svg+xml").documentElement
+);
 
   console.log("Doll rendered:", avatar.querySelector("svg"));
 }
