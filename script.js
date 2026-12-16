@@ -510,9 +510,20 @@ function renderDoll() {
     return;
   }
 
-avatar.replaceChildren(
-  new DOMParser().parseFromString(dollSvg(), "image/svg+xml").documentElement
+const parsed = new DOMParser().parseFromString(
+  dollSvg(),
+  "image/svg+xml"
 );
+
+const error = parsed.querySelector("parsererror");
+
+if (error) {
+  console.log("SVG ERROR:", error.textContent);
+  console.log("SVG SOURCE:", dollSvg());
+  return;
+}
+
+avatar.replaceChildren(parsed.documentElement);
 
   console.log("Doll rendered:", avatar.querySelector("svg"));
 }
