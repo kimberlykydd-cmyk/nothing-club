@@ -257,18 +257,17 @@ function renderDoll() {
 
 const parsed = new DOMParser().parseFromString(
   
+
 function dollSvg() {
   return `
     <svg
       viewBox="0 0 1024 1536"
       width="100%"
       height="100%"
-      xmlns="http://www.w3.org/2000/svg"
-      xmlns:xlink="http://www.w3.org/1999/xlink">
+      xmlns="http://www.w3.org/2000/svg">
 
       <image
-        href="doll-base.png"
-        xlink:href="doll-base.png"
+        href="./doll-base.png"
         x="0"
         y="0"
         width="1024"
@@ -278,31 +277,14 @@ function dollSvg() {
   `;
 }
 
-function renderSavedLooks() {
-  const container = document.getElementById("savedLooks");
-  if (!container) return;
+function renderDoll() {
+  const avatar = document.getElementById("dollAvatar");
 
-  container.innerHTML = "";
+  if (!avatar) return;
 
-  savedLooks.forEach((look, index) => {
-    const card = document.createElement("div");
-    card.className = "card";
+  avatar.innerHTML = dollSvg();
+}
 
-    const preview = document.createElement("div");
-    preview.innerHTML = dollSvgForLook(look);
-
-    const name = document.createElement("h3");
-    name.textContent = look.name || "MY DOLL LOOK";
-
-    const wearButton = document.createElement("button");
-    wearButton.textContent = "WEAR LOOK 💗";
-    wearButton.addEventListener("click", () => {
-      Object.assign(doll, look.doll);
-      saveDoll();
-      renderDoll();
-      renderDollOptionSelection();
-      toast("LOOK LOADED! 🎀");
-    });
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "DELETE 🗑️";
