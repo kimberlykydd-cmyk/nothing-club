@@ -359,7 +359,13 @@
 .page {
   display: none;
 }
+.page {
+  display: none !important;
+}
 
+.page.active {
+  display: block !important;
+}
 .page.active {
   display: block;
 }
