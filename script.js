@@ -511,82 +511,26 @@ function renderDoll() {
   }
 
 const parsed = new DOMParser().parseFromString(
-  dollSvg(),
-  "image/svg+xml"
-);
+  
+function dollSvg() {
+  return `
+    <svg
+      viewBox="0 0 1024 1536"
+      width="100%"
+      height="100%"
+      xmlns="http://www.w3.org/2000/svg"
+      xmlns:xlink="http://www.w3.org/1999/xlink">
 
-const error = parsed.querySelector("parsererror");
-
-if (error) {
-  console.log("SVG ERROR:", error.textContent);
-  console.log("SVG SOURCE:", dollSvg());
-  return;
-}
-
-avatar.replaceChildren(parsed.documentElement);
-
-  console.log("Doll rendered:", avatar.querySelector("svg"));
-}
-
-function renderDollOptionSelection() {
-  Object.keys(dollOptions).forEach(type => {
-    let container = document.getElementById(type + "Options");
-
-    if (!container && type === "skin") {
-      const controls = document.querySelector(".doll-controls");
-      if (controls) {
-        const heading = document.createElement("h3");
-        heading.textContent = "SKIN TONE";
-        container = document.createElement("div");
-        container.id = "skinOptions";
-        container.className = "options";
-        controls.prepend(container);
-        controls.prepend(heading);
-      }
-    }
-
-    if (!container) return;
-    container.innerHTML = "";
-
-    dollOptions[type].forEach(option => {
-      const button = document.createElement("button");
-      button.textContent = option.label;
-
-      if (doll[type] === option.value) {
-        button.classList.add("selected");
-      }
-
-      button.addEventListener("click", () => {
-        doll[type] = option.value;
-        saveDoll();
-        renderDoll();
-        renderDollOptionSelection();
-      });
-
-      container.appendChild(button);
-    });
-  });
-}
-
-const dollNameInput = document.getElementById("dollName");
-
-if (dollNameInput) {
-  dollNameInput.addEventListener("input", () => {
-    const displayName = document.getElementById("dollDisplayName");
-    if (displayName) {
-      displayName.textContent =
-        dollNameInput.value.trim().toUpperCase() || "YOUR DOLL";
-    }
-    localStorage.setItem("nc_dollName", dollNameInput.value);
-  });
-
-  const savedName = localStorage.getItem("nc_dollName") || "";
-  dollNameInput.value = savedName;
-
-  const displayName = document.getElementById("dollDisplayName");
-  if (displayName) {
-    displayName.textContent = savedName.trim().toUpperCase() || "YOUR DOLL";
-  }
+      <image
+        href="doll-base.png"
+        xlink:href="doll-base.png"
+        x="0"
+        y="0"
+        width="1024"
+        height="1536"
+        preserveAspectRatio="xMidYMid meet"/>
+    </svg>
+  `;
 }
 
 function renderSavedLooks() {
