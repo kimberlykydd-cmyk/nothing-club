@@ -308,3 +308,56 @@ footer {
 #randomLook {
   margin: 12px 5px;
 }
+
+/* =========================================
+   BOUTIQUE & SHOPPING 💄
+========================================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 20px;
+}
+
+.grid .card {
+  text-align: center;
+  background: linear-gradient(145deg, #fffafd, #ffe8f2);
+  border: 2px solid #ffc4dc;
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 7px 18px #d94e8b22;
+}
+
+.grid button {
+  background: #ed5799;
+  color: white;
+  border-radius: 25px;
+  padding: 11px 18px;
+}
+
+.grid img {
+  max-width: 100%;
+  border-radius: 18px;
+}
+
+#savedLooks {
+  margin-top: 20px;
+}
+
+#savedLooks .card {
+  border: 2px solid #ffacd0;
+  background: #fff1f7;
+}
+
+/* SECTION HEADINGS */
+
+.page > h1 {
+  text-align: center;
+  text-shadow: 2px 2px #ffd1e5;
+}
+
+.page > p {
+  text-align: center;
+  color: #a94b77;
+  font-weight: 700;
+}
