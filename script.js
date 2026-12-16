@@ -322,7 +322,40 @@ const dollPalette = {
     <path d="M136 176 Q150 171 164 176"
       stroke="#ffb4d3" stroke-width="3"
       fill="none"/>
+    <!-- HAIR ACCESSORIES -->
+    ${doll.accessory === "bow" ? `
+      <path d="M100 65 Q65 30 68 70 Q78 91 108 72
+        Q130 94 151 70 Q155 30 120 65Z"
+        fill="#ff70b4" stroke="white" stroke-width="3"/>
+    ` : ""}
 
+    ${doll.accessory === "crown" ? `
+      <path d="M91 70 L101 38 L127 60
+        L150 25 L173 60 L199 38 L209 70Z"
+        fill="#f4cf55" stroke="#fff1a8" stroke-width="3"/>
+    ` : ""}
+
+    ${doll.accessory === "glasses" ? `
+      <circle cx="113" cy="138" r="21"
+        fill="none" stroke="#29202b" stroke-width="4"/>
+      <circle cx="187" cy="138" r="21"
+        fill="none" stroke="#29202b" stroke-width="4"/>
+      <path d="M134 138 L166 138"
+        stroke="#29202b" stroke-width="4"/>
+    ` : ""}
+
+    <!-- EARRINGS -->
+    <circle cx="79" cy="174" r="5" fill="#f4cf55"/>
+    <circle cx="221" cy="174" r="5" fill="#f4cf55"/>
+
+    <!-- NECKLACE -->
+    <path d="M126 207 Q150 230 174 207"
+      stroke="#f4cf55" stroke-width="3" fill="none"/>
+    <circle cx="150" cy="222" r="5" fill="#f4cf55"/>
+
+  </svg>
+  `;
+}
 
 
 function dollSvg() {
