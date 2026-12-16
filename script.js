@@ -224,7 +224,104 @@ const dollPalette = {
     party: "#e84d91"
   }
 };
+    <!-- FRONT HAIR -->
+    <path d="M76 112 Q55 18 150 18
+      Q245 18 224 112
+      Q205 76 180 83
+      Q150 55 120 83
+      Q95 76 76 112Z"
+      fill="${hair}"/>
 
+    <!-- SIDE HAIR -->
+    <path d="M76 95 Q53 160 69 255
+      Q84 290 91 300
+      L96 175Z"
+      fill="${hair}"/>
+
+    <path d="M224 95 Q247 160 231 255
+      Q216 290 209 300
+      L204 175Z"
+      fill="${hair}"/>
+
+    <!-- EYEBROWS -->
+    <path d="M91 112 Q112 94 132 108"
+      stroke="${hair}" stroke-width="7"
+      stroke-linecap="round" fill="none"/>
+
+    <path d="M168 108 Q188 94 209 112"
+      stroke="${hair}" stroke-width="7"
+      stroke-linecap="round" fill="none"/>
+
+    <!-- EYESHADOW -->
+    <path d="M88 135 Q111 101 137 132
+      Q115 151 88 135Z" fill="#d65b96"/>
+
+    <path d="M163 132 Q190 101 212 135
+      Q185 151 163 132Z" fill="#d65b96"/>
+
+    <!-- LARGE ALMOND EYES -->
+    <path d="M88 137 Q111 111 137 137
+      Q113 165 88 137Z" fill="white"/>
+
+    <path d="M163 137 Q189 111 212 137
+      Q187 165 163 137Z" fill="white"/>
+
+    <!-- IRIS -->
+    <ellipse cx="113" cy="138" rx="12" ry="17"
+      fill="#65405b"/>
+    <ellipse cx="187" cy="138" rx="12" ry="17"
+      fill="#65405b"/>
+
+    <!-- PUPILS -->
+    <circle cx="113" cy="139" r="7" fill="#17121d"/>
+    <circle cx="187" cy="139" r="7" fill="#17121d"/>
+
+    <!-- EYE HIGHLIGHTS -->
+    <circle cx="117" cy="131" r="4" fill="white"/>
+    <circle cx="191" cy="131" r="4" fill="white"/>
+
+    <!-- WINGED EYELINER -->
+    <path d="M88 137 L76 126
+      M88 137 Q111 111 137 137"
+      stroke="#211522" stroke-width="5"
+      stroke-linecap="round" fill="none"/>
+
+    <path d="M212 137 L224 126
+      M163 137 Q189 111 212 137"
+      stroke="#211522" stroke-width="5"
+      stroke-linecap="round" fill="none"/>
+
+    <!-- LASHES -->
+    <path d="M94 119 L88 108
+      M106 114 L104 101
+      M122 116 L126 105
+      M178 116 L174 105
+      M194 114 L196 101
+      M206 119 L212 108"
+      stroke="#211522" stroke-width="4"
+      stroke-linecap="round"/>
+
+    <!-- BLUSH -->
+    <ellipse cx="99" cy="166" rx="17" ry="9"
+      fill="#fa719e" opacity=".5"/>
+    <ellipse cx="201" cy="166" rx="17" ry="9"
+      fill="#fa719e" opacity=".5"/>
+
+    <!-- NOSE -->
+    <path d="M147 148 Q141 162 150 163"
+      stroke="#bd806e" stroke-width="2"
+      fill="none"/>
+
+    <!-- FULL LIPS -->
+    <path d="M124 179 Q137 165 150 174
+      Q163 165 176 179
+      Q165 198 150 192
+      Q135 198 124 179Z"
+      fill="#e83e83"/>
+
+    <path d="M136 176 Q150 171 164 176"
+      stroke="#ffb4d3" stroke-width="3"
+      fill="none"/>
 
 
 
