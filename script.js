@@ -226,43 +226,240 @@ const dollPalette = {
 };
 
 
+
 function dollSvg() {
   const skin = dollPalette.skin[doll.skin] || dollPalette.skin.honey;
   const hair = dollPalette.hair[doll.hairColor] || dollPalette.hair.espresso;
   const outfit = dollPalette.outfit[doll.outfit] || dollPalette.outfit["pink-set"];
 
-  const hairStyle = String(doll.hair || "long-waves").toLowerCase();
+  const accessory = doll.accessory;
 
-  let backHair = `
-    <path d="M48 137 Q25 45 85 22 Q160 -5 194 65
-      Q211 105 190 205 Q180 235 170 248
-      L157 155 L65 160 L60 235 Q35 210 48 137Z"
-      fill="${hair}"/>
+  return `
+  <svg viewBox="0 0 260 390" width="260" height="390"
+       xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+      <linearGradient id="skinGlow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".42"/>
+        <stop offset="45%" stop-color="${skin}"/>
+        <stop offset="100%" stop-color="#9b5260" stop-opacity=".22"/>
+      </linearGradient>
+
+      <linearGradient id="hairGlow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".65"/>
+        <stop offset="25%" stop-color="${hair}"/>
+        <stop offset="75%" stop-color="${hair}"/>
+        <stop offset="100%" stop-color="#241326" stop-opacity=".5"/>
+      </linearGradient>
+
+      <linearGradient id="dressGlow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".5"/>
+        <stop offset="40%" stop-color="${outfit}"/>
+        <stop offset="100%" stop-color="#77294f" stop-opacity=".25"/>
+      </linearGradient>
+
+      <radialGradient id="eyeShine">
+        <stop offset="0%" stop-color="#fff"/>
+        <stop offset="100%" stop-color="#e6c8dc"/>
+      </radialGradient>
+
+      <filter id="dollShadow">
+        <feGaussianBlur stdDeviation="4"/>
+      </filter>
+    </defs>
+
+    <!-- FLOOR SHADOW -->
+    <ellipse cx="130" cy="376" rx="68" ry="8"
+      fill="#a94778" opacity=".18" filter="url(#dollShadow)"/>
+
+    <!-- LONG BACK HAIR -->
+    <path d="M65 139
+      Q35 75 63 37
+      Q95 -8 158 17
+      Q222 30 213 110
+      Q228 177 202 239
+      L181 272 L171 164
+      L87 164 L77 265
+      Q38 225 65 139Z"
+      fill="url(#hairGlow)"/>
+
+    <!-- LEGS -->
+    <path d="M105 286 Q100 321 91 354"
+      stroke="url(#skinGlow)" stroke-width="25"
+      stroke-linecap="round" fill="none"/>
+    <path d="M153 286 Q160 321 169 354"
+      stroke="url(#skinGlow)" stroke-width="25"
+      stroke-linecap="round" fill="none"/>
+
+    <!-- HEELS -->
+    <path d="M76 353 Q93 347 105 357 L112 370
+      Q90 378 68 367Z" fill="#ed5799"/>
+    <path d="M155 357 Q168 347 185 353 L193 367
+      Q171 378 148 370Z" fill="#ed5799"/>
+    <path d="M79 355 L102 355 M158 355 L182 355"
+      stroke="#ffc8e0" stroke-width="3"/>
+
+    <!-- NECK -->
+    <path d="M108 179 L107 222 Q130 241 153 222 L152 179Z"
+      fill="url(#skinGlow)"/>
+
+    <!-- BODY -->
+    <path d="M87 215 Q105 199 130 207
+      Q155 199 173 215
+      L191 292 Q130 310 69 292Z"
+      fill="url(#dressGlow)" stroke="#ffffff88" stroke-width="2"/>
+
+    <!-- DRESS DETAILS -->
+    <path d="M94 217 Q130 248 166 217"
+      stroke="#fff4fa" stroke-width="4" fill="none"/>
+    <path d="M130 244 L130 286"
+      stroke="#ffffff88" stroke-width="2"/>
+    <circle cx="130" cy="261" r="4" fill="#ffe4a0"/>
+
+    <!-- ARMS -->
+    <path d="M88 220 Q66 239 55 279"
+      stroke="url(#skinGlow)" stroke-width="18"
+      stroke-linecap="round" fill="none"/>
+    <path d="M172 220 Q194 239 205 279"
+      stroke="url(#skinGlow)" stroke-width="18"
+      stroke-linecap="round" fill="none"/>
+
+    <!-- HANDS -->
+    <ellipse cx="53" cy="285" rx="9" ry="12" fill="${skin}"/>
+    <ellipse cx="207" cy="285" rx="9" ry="12" fill="${skin}"/>
+
+    <!-- FACE -->
+    <path d="M58 105
+      Q58 32 130 29
+      Q202 32 202 105
+      Q203 181 130 195
+      Q57 181 58 105Z"
+      fill="url(#skinGlow)"/>
+
+    <!-- FACE HIGHLIGHT -->
+    <ellipse cx="91" cy="84" rx="18" ry="35"
+      fill="white" opacity=".12"/>
+
+    <!-- EARS -->
+    <ellipse cx="58" cy="125" rx="11" ry="19" fill="${skin}"/>
+    <ellipse cx="202" cy="125" rx="11" ry="19" fill="${skin}"/>
+
+    <!-- FRONT HAIR -->
+    <path d="M58 105
+      Q42 21 119 16
+      Q193 5 204 81
+      Q186 67 164 76
+      Q131 51 103 75
+      Q78 65 58 105Z"
+      fill="url(#hairGlow)"/>
+
+    <!-- HAIR SHINE -->
+    <path d="M78 47 Q108 13 151 31"
+      stroke="white" stroke-width="5"
+      opacity=".28" fill="none" stroke-linecap="round"/>
+
+    <!-- EYEBROWS -->
+    <path d="M76 97 Q94 82 115 96"
+      stroke="${hair}" stroke-width="6"
+      stroke-linecap="round" fill="none"/>
+    <path d="M145 96 Q166 82 184 97"
+      stroke="${hair}" stroke-width="6"
+      stroke-linecap="round" fill="none"/>
+
+    <!-- EYE SHADOW -->
+    <path d="M71 117 Q94 87 120 117"
+      stroke="#d77ca8" stroke-width="10"
+      opacity=".65" fill="none"/>
+    <path d="M140 117 Q166 87 189 117"
+      stroke="#d77ca8" stroke-width="10"
+      opacity=".65" fill="none"/>
+
+    <!-- BIG ALMOND EYES -->
+    <path d="M72 119 Q94 91 120 119 Q96 150 72 119Z"
+      fill="white"/>
+    <path d="M140 119 Q166 91 188 119 Q164 150 140 119Z"
+      fill="white"/>
+
+    <!-- IRIS -->
+    <ellipse cx="97" cy="119" rx="12" ry="17" fill="#68445b"/>
+    <ellipse cx="164" cy="119" rx="12" ry="17" fill="#68445b"/>
+
+    <!-- PUPILS -->
+    <ellipse cx="97" cy="120" rx="7" ry="12" fill="#17121d"/>
+    <ellipse cx="164" cy="120" rx="7" ry="12" fill="#17121d"/>
+
+    <!-- EYE LIGHT -->
+    <circle cx="101" cy="113" r="5" fill="white"/>
+    <circle cx="168" cy="113" r="5" fill="white"/>
+    <circle cx="92" cy="126" r="2" fill="white"/>
+    <circle cx="159" cy="126" r="2" fill="white"/>
+
+    <!-- EYELINER -->
+    <path d="M72 119 Q94 91 120 119
+      M140 119 Q166 91 188 119"
+      stroke="#241526" stroke-width="3.5" fill="none"/>
+
+    <!-- DRAMATIC LASHES -->
+    <path d="M78 106 L68 94 M88 98 L83 86
+      M101 96 L101 84 M113 104 L118 94
+      M147 104 L142 94 M159 96 L159 84
+      M173 98 L178 86 M183 106 L193 94"
+      stroke="#241526" stroke-width="3"
+      stroke-linecap="round"/>
+
+    <!-- BLUSH -->
+    <ellipse cx="78" cy="153" rx="18" ry="9"
+      fill="#f56e9d" opacity=".4"/>
+    <ellipse cx="182" cy="153" rx="18" ry="9"
+      fill="#f56e9d" opacity=".4"/>
+
+    <!-- NOSE -->
+    <path d="M127 139 Q122 149 130 151"
+      stroke="#c98581" stroke-width="2"
+      opacity=".65" fill="none"/>
+
+    <!-- GLOSSY LIPS -->
+    <path d="M108 166
+      Q120 151 130 160
+      Q140 151 152 166
+      Q143 183 130 178
+      Q117 183 108 166Z"
+      fill="#d93679"/>
+    <path d="M116 163 Q130 157 143 163"
+      stroke="#ffb5d4" stroke-width="3"
+      stroke-linecap="round" fill="none"/>
+
+    <!-- BOW -->
+    ${accessory === "bow" ? `
+      <path d="M91 47 Q52 20 68 59
+      Q80 75 112 54 Q137 75 153 57
+      Q168 20 130 46Z"
+      fill="#ff70b4" stroke="#fff0f7" stroke-width="2"/>
+      <circle cx="111" cy="53" r="6" fill="#ffe8a8"/>
+    ` : ""}
+
+    <!-- CROWN -->
+    ${accessory === "crown" ? `
+      <path d="M75 63 L85 27 L110 49
+      L130 17 L150 49 L175 27 L185 63Z"
+      fill="#f4cf55" stroke="#fff1a8" stroke-width="3"/>
+      <circle cx="130" cy="37" r="5" fill="#ff8fbd"/>
+    ` : ""}
+
+    <!-- GLASSES -->
+    ${accessory === "glasses" ? `
+      <circle cx="97" cy="119" r="20"
+      fill="#ffffff33" stroke="#332039" stroke-width="4"/>
+      <circle cx="164" cy="119" r="20"
+      fill="#ffffff33" stroke="#332039" stroke-width="4"/>
+      <path d="M117 119 L144 119"
+      stroke="#332039" stroke-width="4"/>
+    ` : ""}
+
+  </svg>
   `;
+}
 
-  if (hairStyle.includes("bob")) {
-    backHair = `
-      <path d="M48 130 Q30 35 120 23 Q210 35 192 130
-      L185 190 Q160 215 145 177 L95 177
-      Q75 215 55 190Z" fill="${hair}"/>
-    `;
-  } else if (hairStyle.includes("ponytail")) {
-    backHair = `
-      <path d="M155 62 Q220 55 213 120 Q207 180 180 195
-      Q190 125 155 110Z" fill="${hair}"/>
-      <path d="M48 137 Q25 45 85 22 Q160 -5 194 65
-      Q211 105 190 205 L165 160 L65 160Z" fill="${hair}"/>
-    `;
-  } else if (hairStyle.includes("curly")) {
-    backHair = `
-      <path d="M48 135 Q25 35 85 22 Q160 -5 194 65
-      Q220 110 195 210 L175 235 L165 155 L65 160
-      L60 235Z" fill="${hair}"/>
-      ${[48,60,75,165,180,195].map((x,i) =>
-        `<circle cx="${x}" cy="${i%2 ? 90 : 120}" r="19" fill="${hair}"/>`
-      ).join("")}
-    `;
-  }
 
   return `
   <svg viewBox="0 0 260 390" width="260" height="390"
