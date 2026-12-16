@@ -224,7 +224,77 @@ const dollPalette = {
     party: "#e84d91"
   }
 };
-    <!-- FRONT HAIR -->
+  
+
+
+function dollSvg() {
+  const skin = dollPalette.skin[doll.skin] || "#c98968";
+  const hair = dollPalette.hair[doll.hairColor] || "#382019";
+  const outfit = dollPalette.outfit[doll.outfit] || "#ff70b4";
+
+  return `
+  <svg viewBox="0 0 300 460"
+       width="300" height="460"
+       xmlns="http://www.w3.org/2000/svg">
+
+    <!-- BACK HAIR -->
+    <path d="M65 145 Q30 45 105 25
+      Q220 -5 239 95
+      Q270 180 245 300
+      L225 390 L75 390
+      L50 280Z"
+      fill="${hair}"/>
+
+    <!-- LONG LEGS -->
+    <path d="M112 305 L94 414 Q93 430 110 430
+      L128 430 L143 310Z"
+      fill="${skin}"/>
+
+    <path d="M160 310 L177 414 Q178 430 193 430
+      L210 430 L189 305Z"
+      fill="${skin}"/>
+
+    <!-- PLATFORM HEELS -->
+    <path d="M91 414 Q110 408 127 416
+      L136 435 L87 435Z" fill="#f4b4d0"/>
+
+    <path d="M177 416 Q195 408 211 414
+      L221 435 L181 435Z" fill="#f4b4d0"/>
+
+    <!-- BODY -->
+    <path d="M105 190 Q80 215 91 310
+      Q150 330 209 310
+      Q220 215 195 190Z"
+      fill="${outfit}"/>
+
+    <!-- WAIST DETAIL -->
+    <path d="M94 282 Q150 294 206 282"
+      stroke="#fff0f7" stroke-width="4" fill="none"/>
+
+    <!-- NECK -->
+    <rect x="130" y="164" width="40" height="48"
+      rx="15" fill="${skin}"/>
+
+    <!-- ARMS -->
+    <path d="M101 210 Q65 245 73 290"
+      stroke="${skin}" stroke-width="17"
+      stroke-linecap="round" fill="none"/>
+
+    <path d="M199 210 Q235 245 227 290"
+      stroke="${skin}" stroke-width="17"
+      stroke-linecap="round" fill="none"/>
+
+    <!-- HANDS -->
+    <circle cx="73" cy="294" r="10" fill="${skin}"/>
+    <circle cx="227" cy="294" r="10" fill="${skin}"/>
+
+    <!-- FACE -->
+    <path d="M76 105 Q75 45 150 45
+      Q225 45 224 105
+      L211 155 Q198 198 150 205
+      Q102 198 89 155Z"
+      fill="${skin}"/>
+        <!-- FRONT HAIR -->
     <path d="M76 112 Q55 18 150 18
       Q245 18 224 112
       Q205 76 180 83
@@ -356,75 +426,6 @@ const dollPalette = {
   </svg>
   `;
 }
-
-
-function dollSvg() {
-  const skin = dollPalette.skin[doll.skin] || "#c98968";
-  const hair = dollPalette.hair[doll.hairColor] || "#382019";
-  const outfit = dollPalette.outfit[doll.outfit] || "#ff70b4";
-
-  return `
-  <svg viewBox="0 0 300 460"
-       width="300" height="460"
-       xmlns="http://www.w3.org/2000/svg">
-
-    <!-- BACK HAIR -->
-    <path d="M65 145 Q30 45 105 25
-      Q220 -5 239 95
-      Q270 180 245 300
-      L225 390 L75 390
-      L50 280Z"
-      fill="${hair}"/>
-
-    <!-- LONG LEGS -->
-    <path d="M112 305 L94 414 Q93 430 110 430
-      L128 430 L143 310Z"
-      fill="${skin}"/>
-
-    <path d="M160 310 L177 414 Q178 430 193 430
-      L210 430 L189 305Z"
-      fill="${skin}"/>
-
-    <!-- PLATFORM HEELS -->
-    <path d="M91 414 Q110 408 127 416
-      L136 435 L87 435Z" fill="#f4b4d0"/>
-
-    <path d="M177 416 Q195 408 211 414
-      L221 435 L181 435Z" fill="#f4b4d0"/>
-
-    <!-- BODY -->
-    <path d="M105 190 Q80 215 91 310
-      Q150 330 209 310
-      Q220 215 195 190Z"
-      fill="${outfit}"/>
-
-    <!-- WAIST DETAIL -->
-    <path d="M94 282 Q150 294 206 282"
-      stroke="#fff0f7" stroke-width="4" fill="none"/>
-
-    <!-- NECK -->
-    <rect x="130" y="164" width="40" height="48"
-      rx="15" fill="${skin}"/>
-
-    <!-- ARMS -->
-    <path d="M101 210 Q65 245 73 290"
-      stroke="${skin}" stroke-width="17"
-      stroke-linecap="round" fill="none"/>
-
-    <path d="M199 210 Q235 245 227 290"
-      stroke="${skin}" stroke-width="17"
-      stroke-linecap="round" fill="none"/>
-
-    <!-- HANDS -->
-    <circle cx="73" cy="294" r="10" fill="${skin}"/>
-    <circle cx="227" cy="294" r="10" fill="${skin}"/>
-
-    <!-- FACE -->
-    <path d="M76 105 Q75 45 150 45
-      Q225 45 224 105
-      L211 155 Q198 198 150 205
-      Q102 198 89 155Z"
-      fill="${skin}"/>
 function renderDoll() {
   const avatar = document.getElementById("dollAvatar");
 
