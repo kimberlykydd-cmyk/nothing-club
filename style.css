@@ -1,364 +1,106 @@
-/* =====================================
+
+/* =========================================
    NOTHING CLUB ♡
-   DOLL UPGRADE — PART 1
-   DOLL STUDIO + BACKGROUND
-===================================== */
+   Y2K DOLL WORLD
+========================================= */
 
-#fashion {
-  position: relative;
-  overflow: hidden;
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
+
+* {
+  box-sizing: border-box;
 }
 
-#fashion .card {
-  border: 2px solid #f5a9d0;
-  border-radius: 25px;
-  background: linear-gradient(
-    145deg,
-    #fff8fc,
-    #ffe5f2,
-    #fff0f8
-  );
-  box-shadow: 0 8px 25px rgba(226, 105, 165, 0.15);
-  padding: 22px;
-}
-
-/* DOLL DISPLAY AREA */
-
-#dollAvatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 430px;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 25px;
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  color: #71304f;
   background:
-    radial-gradient(circle at 50% 35%, #ffffff 0%, transparent 45%),
-    linear-gradient(145deg, #ffe2f0, #f8b8d8, #fce8f4);
-  border: 2px solid #f3a4ca;
-  box-shadow:
-    inset 0 0 25px rgba(255, 255, 255, 0.8),
-    0 8px 20px rgba(210, 91, 151, 0.15);
+    radial-gradient(ellipse at 15% 10%, #fff 0%, transparent 35%),
+    linear-gradient(135deg, #ffe5f0, #ffc5df, #fff0f6);
+  min-height: 100vh;
 }
 
-/* DOLL NAME */
-
-#dollDisplayName {
-  color: #d64c91;
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  text-align: center;
-  text-transform: uppercase;
-  margin-top: 15px;
-  text-shadow: 1px 2px 0 white;
+button, input, textarea {
+  font-family: inherit;
 }
 
-/* CUSTOMIZATION BUTTONS */
-
-#fashion button {
-  border: 1px solid #f0a0c8;
-  border-radius: 14px;
-  background: linear-gradient(
-    145deg,
-    #ffffff,
-    #ffe0ef
-  );
-  color: #b83d7b;
-  padding: 10px 15px;
-  font-weight: bold;
+button {
   cursor: pointer;
+  border: 0;
+  font-weight: 900;
+  letter-spacing: 1px;
   transition: 0.2s ease;
 }
 
-#fashion button:hover {
+button:hover {
   transform: translateY(-3px);
-  background: #ffc4df;
-  box-shadow: 0 5px 12px rgba(218, 92, 151, 0.2);
+  filter: brightness(1.05);
 }
 
-#fashion button:active {
-  transform: scale(0.96);
-}
+/* TOP BAR */
 
-/* DOLL NAME INPUT */
-
-#dollName {
-  width: 100%;
-  max-width: 300px;
-  padding: 12px;
-  border: 2px solid #f2a6cc;
-  border-radius: 14px;
-  background: #fffafd;
-  color: #b83d7b;
-  font-weight: bold;
-  outline: none;
-}
-
-#dollName:focus {
-  border-color: #d94d98;
-  box-shadow: 0 0 0 3px rgba(217, 77, 152, 0.12);
-}
-
-/* SAVED DOLL LOOKS */
-
-#savedLooks {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 15px;
-  margin-top: 20px;
-}
-
-#savedLooks .item {
-  background: #fff7fb;
-  border: 1px solid #f3b1d1;
-  border-radius: 18px;
-  padding: 15px;
-  text-align: center;
-}
-
-#savedLooks .emoji {
-  font-size: 28px;
-}
-/* =====================================
-   NOTHING CLUB ♡
-   DOLL UPGRADE — PART 2
-   ILLUSTRATED DOLL + SVG DETAILS
-===================================== */
-
-/* SVG DOLL SIZE */
-
-#dollAvatar svg {
-  display: block;
-  width: 100%;
-  max-width: 360px;
-  height: auto;
-  max-height: 420px;
-  margin: auto;
-  overflow: visible;
-  filter: drop-shadow(0 8px 8px rgba(170, 70, 120, 0.12));
-}
-
-/* DOLL OPTION GROUPS */
-
-.doll-controls {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.doll-controls h3 {
-  color: #cf4d91;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.doll-controls button {
-  min-width: 42px;
-  min-height: 42px;
-  margin: 3px;
-  font-size: 18px;
-}
-
-/* OPTION SELECTION HIGHLIGHT */
-
-.doll-controls button.selected {
-  background: #ec8cba;
+.topbar {
+  background: #ff80b5;
   color: white;
-  border: 2px solid #c94386;
-  box-shadow: 0 0 0 3px #ffe0ef;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px #d85a8b55;
 }
 
-/* SKIN TONE OPTIONS */
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
 
-.skin-options {
+.logo span {
+  color: #fff1a8;
+}
+
+.wallet {
+  background: #fff0f6;
+  color: #d64e8b;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-weight: 900;
+}
+
+/* NAVIGATION */
+
+.navigation {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  margin: 12px 0;
+  gap: 9px;
+  padding: 15px;
+  background: #fff8fb;
+  border-bottom: 2px solid #ffc2dc;
 }
 
-.skin-options button {
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
-  padding: 0;
-  border-radius: 50%;
-  border: 3px solid white;
-  box-shadow: 0 0 0 1px #e7a0c2;
+.navigation button {
+  background: #ffe0ed;
+  color: #bd4c7e;
+  padding: 10px 15px;
+  border-radius: 25px;
+  font-size: 11px;
 }
 
-.skin-options button.selected {
-  outline: 3px solid #cf4d91;
-}
-
-/* RANDOM LOOK BUTTON */
-
-#randomLook {
-  background: linear-gradient(135deg, #ed85b5, #d94d98);
+.navigation button.selected {
+  background: #ed5799;
   color: white;
-  border: none;
-  padding: 13px 24px;
-  border-radius: 30px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  box-shadow: 0 5px 14px rgba(210, 70, 140, 0.2);
+  box-shadow: 0 4px 10px #ed579955;
 }
 
-/* SAVE LOOK BUTTON */
+/* PAGE LAYOUT */
 
-#saveLook {
-  background: linear-gradient(135deg, #f7b0d2, #e76da9);
-  color: white;
-  border: none;
-  padding: 13px 24px;
-  border-radius: 30px;
-  font-weight: 900;
+main {
+  width: min(1100px, 92%);
+  margin: 35px auto;
 }
 
-/* MOBILE DISPLAY */
-
-@media (max-width: 600px) {
-  #dollAvatar {
-    min-height: 340px;
-  }
-
-  #dollAvatar svg {
-    max-width: 290px;
-    max-height: 340px;
-  }
-
-  .doll-controls {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  #fashion .card {
-    padding: 14px;
-  }
-}
-/* ==============================
-   DOLL STUDIO — FINISHING TOUCHES
-============================== */
-
-/* Doll entrance animation */
-#dollAvatar {
-  animation: dollPop 0.6s ease;
-  transform-origin: center;
-}
-
-@keyframes dollPop {
-  0% {
-    opacity: 0;
-    transform: scale(0.85) translateY(12px);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.04) translateY(-3px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-/* Soft sparkle background */
-#fashion .card {
-  position: relative;
-  overflow: hidden;
-}
-
-#fashion .card::before {
-  content: "✧  ♡  ✦  ✧";
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  color: #f3a6ce;
-  font-size: 17px;
-  letter-spacing: 5px;
-  opacity: 0.65;
-  pointer-events: none;
-}
-
-/* Customization button hover */
-.doll-controls button,
-.skin-options button {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.doll-controls button:hover,
-.skin-options button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 12px rgba(218, 105, 165, 0.2);
-}
-
-/* Selected option */
-.doll-controls button.active,
-.skin-options button.active {
-  outline: 2px solid #e77eb6;
-  background: #ffe4f2;
-}
-
-/* Saved looks */
-#savedLooks {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 12px;
-  margin-top: 16px;
-}
-
-#savedLooks > * {
-  border-radius: 15px;
-  padding: 12px;
-  background: #fff0f7;
-  border: 1px solid #f5c4df;
-}
-
-/* Mobile layout */
-@media (max-width: 600px) {
-  #fashion .card {
-    padding: 14px;
-  }
-
-  #dollAvatar {
-    max-width: 100%;
-    height: auto;
-  }
-
-  .doll-controls {
-    gap: 8px;
-  }
-
-  .doll-controls button {
-    font-size: 12px;
-    padding: 8px 10px;
-  }
-
-  #savedLooks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  #dollAvatar,
-  .doll-controls button,
-  .skin-options button {
-    animation: none;
-    transition: none;
-  }
-}
-
-/* =================================
-   PAGE NAVIGATION FIX
-================================= */
-
-.page {
-  display: none;
-}
 .page {
   display: none !important;
 }
@@ -366,6 +108,118 @@
 .page.active {
   display: block !important;
 }
-.page.active {
-  display: block;
+
+h1, h2, h3 {
+  color: #d94f91;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 5vw, 48px);
+}
+
+h2 {
+  font-size: 23px;
+}
+
+.card {
+  background: #fffafd;
+  border: 2px solid #ffd0e3;
+  border-radius: 25px;
+  padding: 25px;
+  margin: 25px 0;
+  box-shadow: 0 8px 25px #d65c941c;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 65px 25px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff91c2, #f8b5d4, #ffe0ee);
+  color: white;
+  box-shadow: 0 12px 30px #c94d8733;
+}
+
+.hero h1 {
+  color: white;
+  font-size: clamp(38px, 7vw, 70px);
+  line-height: 1.1;
+  text-shadow: 3px 4px 0 #d34d8b;
+}
+
+.hero p {
+  font-weight: 800;
+}
+
+.hero-sticker {
+  display: inline-block;
+  background: #fff2a8;
+  color: #c64b81;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 900;
+}
+
+.eyebrow {
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.hero-doll {
+  font-size: 40px;
+  margin-top: 25px;
+}
+
+/* BUTTONS */
+
+.pink-btn,
+.card button,
+#saveLook,
+#randomLook {
+  background: linear-gradient(135deg, #ff69a7, #e84991);
+  color: white;
+  padding: 13px 23px;
+  border-radius: 30px;
+  box-shadow: 0 5px 12px #d94e8b44;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 2px solid #ffd0e3;
+  border-radius: 14px;
+  background: #fff8fb;
+  color: #71304f;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: #ed70a9;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #ff80b5;
+  color: white;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #e84991;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 25px;
+  display: none;
 }
