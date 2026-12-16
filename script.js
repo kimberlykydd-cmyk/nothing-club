@@ -219,110 +219,30 @@ function renderDoll() {
   avatar.innerHTML = dollSvg();
 }
 
-const dollNameInput = document.getElementById("dollName");
+function dollSvg() {
+  return `
+    <svg
+      viewBox="0 0 1024 1536"
+      width="100%"
+      height="100%"
+      xmlns="http://www.w3.org/2000/svg">
 
-function renderDollOptionSelection() {
-  Object.keys(dollOptions).forEach(type => {
-    const container = document.getElementById(type + "Options");
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    dollOptions[type].forEach(option => {
-      const button = document.createElement("button");
-      button.textContent = option.label;
-
-      if (doll[type] === option.value) {
-        button.classList.add("selected");
-      }
-
-      button.addEventListener("click", () => {
-        doll[type] = option.value;
-        saveDoll();
-        renderDollOptionSelection();
-        renderDoll();
-      });
-
-      container.appendChild(button);
-    });
-  });
+      <image
+        href="./doll-base.png"
+        x="0"
+        y="0"
+        width="1024"
+        height="1536"
+        preserveAspectRatio="xMidYMid meet"/>
+    </svg>
+  `;
 }
 
-function renderSavedLooks() {
-  const container = document.getElementById("savedLooks");
-  if (!container) return;
-
-  container.innerHTML = "";
-
-  savedLooks.forEach((look, index) => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const preview = document.createElement("div");
-    preview.innerHTML = dollSvgForLook(look.doll);
-
-    const name = document.createElement("p");
-    name.textContent = look.name;
-
-    const wearButton = document.createElement("button");
-    wearButton.textContent = "WEAR LOOK 💗";
-
-    wearButton.addEventListener("click", () => {
-      Object.assign(doll, look.doll);
-      saveDoll();
-      renderDoll();
-      renderDollOptionSelection();
-      toast("LOOK APPLIED! 💗");
-    });
-
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "DELETE 🗑️";
-
-    deleteButton.addEventListener("click", () => {
-      savedLooks.splice(index, 1);
-      saveGame();
-      renderSavedLooks();
-    });
-
-    card.append(preview, name, wearButton, deleteButton);
-    container.appendChild(card);
-  });
+function renderDoll() {
+  const avatar = document.getElementById("dollAvatar");
+  if (!avatar) return;
+  avatar.innerHTML = dollSvg();
 }
-
-function dollSvgForLook(look) {
-  return dollSvg();
-}
-
-document.getElementById("saveLook")?.addEventListener("click", () => {
-  const name = dollNameInput?.value.trim() || "MY DOLL";
-
-  savedLooks.push({
-    name,
-    doll: { ...doll }
-  });
-
-  saveDoll();
-  saveGame();
-  renderSavedLooks();
-  toast("YOUR LOOK HAS BEEN SAVED! 💗");
-});
-
-document.getElementById("randomLook")?.addEventListener("click", () => {
-  Object.keys(dollOptions).forEach(type => {
-    const options = dollOptions[type];
-    doll[type] = options[Math.floor(Math.random() * options.length)].value;
-  });
-
-  saveDoll();
-  renderDoll();
-  renderDollOptionSelection();
-  toast("NEW LOOK UNLOCKED! ✨");
-});
-
-renderDoll();
-renderDollOptionSelection();
-renderSavedLooks();
-
 
 /* =================================
    PART 2: BOUTIQUE + PETS + ROOM
