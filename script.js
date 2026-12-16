@@ -226,8 +226,20 @@ function dollSvg() {
 
 function renderDoll() {
   const avatar = document.getElementById("dollAvatar");
-  if (!avatar) return;
-  avatar.innerHTML = dollSvg();
+
+  if (!avatar) {
+    alert("Doll container missing!");
+    return;
+  }
+
+  avatar.innerHTML = `
+    <img
+      src="https://kimberlykydd-cmyk.github.io/nothing-club/doll-base.png"
+      style="width:300px; height:auto; display:block;"
+    />
+  `;
+
+  alert("Doll image inserted!");
 }
 
 
