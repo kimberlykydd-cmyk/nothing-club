@@ -216,10 +216,10 @@ function dollSvg() {
 function renderDoll() {
   const avatar = document.getElementById("dollAvatar");
 
-  if (!avatar) {
-    alert("Doll container missing!");
-    return;
-  }
+  if (!avatar) return;
+
+  avatar.innerHTML = dollSvg();
+}
 
   avatar.innerHTML = `
     <img
