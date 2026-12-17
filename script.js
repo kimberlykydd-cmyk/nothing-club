@@ -206,20 +206,19 @@ const dollOptions = {
 function dollSvg() {
   return `
     <img
-      src="/nothing-club/doll-base.png"
+      src="./doll-base.png"
       alt="Bratz Doll"
-      style="width:100%; max-width:400px; height:auto; display:block; margin:auto;"
+      style="width:100%; max-width:340px; height:auto; display:block; margin:auto;"
     />
   `;
 }
 
 function renderDoll() {
   const avatar = document.getElementById("dollAvatar");
-
   if (!avatar) return;
-
   avatar.innerHTML = dollSvg();
 }
+
 
 
 
