@@ -201,7 +201,97 @@ const dollOptions = {
     { value: "sneakers", label: "Sneakers" }
   ]
 };
+function renderDollOptionSelection() {
+  const sections = {
+    hair: "hairOptions",
+    hairColor: "hairColorOptions",
+    face: "faceOptions",
+    outfit: "outfitOptions",
+    accessory: "accessoryOptions",
+    shoes: "shoesOptions"
+  };
+document.getElementById("dollName")?.addEventListener("input", () => {
+  const name = document.getElementById("dollName").value.trim();
 
+  document.getElementById("dollDisplayName").textContent =
+    name ? name.toUpperCase() : "YOUR DOLL";
+});
+   function renderSavedLooks() {
+  const container = document.getElementById("savedLooks");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  savedLooks.forEach((look, index) => {
+    const button = document.createElement("button");
+    button.textContent = look.name + " ♡";
+
+    button.addEventListener("click", () => {
+      Object.assign(doll, look.doll);
+      saveDoll();
+      renderDollOptionSelection();
+      renderDoll();
+      document.getElementById("dollDisplayName").textContent =
+        look.name.toUpperCase();
+    });
+
+    container.appendChild(button);
+  });
+}
+
+document.getElementById("saveLook")?.addEventListener("click", () => {
+  const name = document.getElementById("dollName").value.trim() || "MY DOLL";
+
+  savedLooks.push({
+    name,
+    doll: { ...doll }
+  });
+
+  saveGame();
+  renderSavedLooks();
+  toast("LOOK SAVED! 💗");
+});
+   document.getElementById("randomLook")?.addEventListener("click", () => {
+  Object.keys(dollOptions).forEach(type => {
+    const choices = dollOptions[type];
+
+    doll[type] = choices[
+      Math.floor(Math.random() * choices.length)
+    ].value;
+  });
+
+  saveDoll();
+  renderDollOptionSelection();
+  renderDoll();
+
+  toast("NEW DOLL LOOK! 💋");
+});
+  Object.entries(sections).forEach(([type, containerId]) => {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    dollOptions[type].forEach(option => {
+      const button = document.createElement("button");
+      button.textContent = option.label;
+
+      button.classList.toggle(
+        "selected",
+        doll[type] === option.value
+      );
+
+      button.addEventListener("click", () => {
+        doll[type] = option.value;
+        saveDoll();
+        renderDollOptionSelection();
+        renderDoll();
+      });
+
+      container.appendChild(button);
+    });
+  });
+}
 
 function dollSvg() {
   return `
@@ -628,5 +718,7 @@ renderGuestbook();
 updateWallet();
 showPage("home");
 renderDoll();
+renderDollOptionSelection();
+renderSavedLooks();
 
 console.log("NOTHING CLUB ♡ IS READY!");
