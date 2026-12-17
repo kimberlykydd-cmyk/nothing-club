@@ -221,15 +221,6 @@ function renderDoll() {
   avatar.innerHTML = dollSvg();
 }
 
-  avatar.innerHTML = `
-    <img
-      src="https://kimberlykydd-cmyk.github.io/nothing-club/doll-base.png"
-      style="width:300px; height:auto; display:block;"
-    />
-  `;
-
-  alert("Doll image inserted!");
-}
 
 
 
