@@ -206,17 +206,6 @@ const dollOptions = {
 function dollSvg() {
   return `
     <img
-      src="./doll-base.png"
-      alt="My Bratz-inspired doll"
-      class="doll-artwork"
-    />
-  `;
-}
-
-
-function dollSvg() {
-  return `
-    <img
       src="/nothing-club/doll-base.png"
       alt="Bratz Doll"
       style="width:100%; max-width:400px; height:auto; display:block; margin:auto;"
