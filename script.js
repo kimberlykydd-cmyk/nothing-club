@@ -218,11 +218,6 @@ function renderDoll() {
   if (!avatar) return;
   avatar.innerHTML = dollSvg();
 }
-
-
-
-
-
 /* =================================
    PART 2: BOUTIQUE + PETS + ROOM
 ================================= */
