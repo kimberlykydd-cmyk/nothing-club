@@ -74,13 +74,11 @@ function showPage(pageId) {
   });
 
   const page = document.getElementById(pageId);
-
   if (page) page.classList.add("active");
 
   const nav = document.querySelector(
     `.navigation button[data-page="${pageId}"]`
   );
-
   if (nav) nav.classList.add("selected");
 
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -128,11 +126,6 @@ document.getElementById("dailyGift")?.addEventListener("click", () => {
   addCoins(25);
 });
 
-
-/* =================================
-   DOLL STUDIO
-================================= */
-
 /* =================================
    DOLL STUDIO
 ================================= */
@@ -147,10 +140,7 @@ const doll = {
   shoes: "platforms"
 };
 
-const savedDoll = JSON.parse(
-  localStorage.getItem("nc_doll") || "null"
-);
-
+const savedDoll = JSON.parse(localStorage.getItem("nc_doll") || "null");
 if (savedDoll) Object.assign(doll, savedDoll);
 
 function saveDoll() {
@@ -201,6 +191,7 @@ const dollOptions = {
     { value: "sneakers", label: "Sneakers" }
   ]
 };
+
 function renderSavedLooks() {
   const container = document.getElementById("savedLooks");
   if (!container) return;
@@ -285,6 +276,7 @@ document.getElementById("randomLook")?.addEventListener("click", () => {
   toast("NEW DOLL LOOK! 💋");
 });
 
+function dollSvg() {
   return `
     <img
       src="./doll-base.png"
@@ -299,6 +291,7 @@ function renderDoll() {
   if (!avatar) return;
   avatar.innerHTML = dollSvg();
 }
+
 /* =================================
    PART 2: BOUTIQUE + PETS + ROOM
 ================================= */
@@ -441,6 +434,7 @@ if (petContainer) {
 }
 
 updatePet();
+
 /* DREAM ROOM */
 
 const roomSettings = {
@@ -592,6 +586,7 @@ document.getElementById("tapStar")?.addEventListener("click", () => {
   localStorage.setItem("nc_taps", totalTaps);
   updateWallet();
 });
+
 /* RANDOM MISSIONS */
 
 const missions = [
