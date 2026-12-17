@@ -653,5 +653,6 @@ renderGuestbook();
 
 updateWallet();
 showPage("home");
+renderDoll();
 
 console.log("NOTHING CLUB ♡ IS READY!");
